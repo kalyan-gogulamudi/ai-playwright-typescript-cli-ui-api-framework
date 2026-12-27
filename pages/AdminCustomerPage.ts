@@ -12,8 +12,9 @@ export class AdminCustomerPage {
 
     constructor(page: Page) {
         this.page = page;
-        this.usernameInput = page.locator('#input-username');
-        this.passwordInput = page.locator('#input-password');
+        // OpenCart admin uses name attributes, not IDs for login form
+        this.usernameInput = page.locator('input[name="username"]');
+        this.passwordInput = page.locator('input[name="password"]');
         this.loginButton = page.locator('button[type="submit"]');
         this.customersMenu = page.locator('#menu-customer > a');
         this.emailFilter = page.locator('#input-email');

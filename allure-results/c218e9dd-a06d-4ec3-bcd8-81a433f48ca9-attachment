@@ -1,0 +1,91 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: db\oc-customer-persistence.spec.ts >> OpenCart oc_customer Persistence Tests @db >> oc_customer row matches the registered customer @master @e2e @db
+- Location: tests\db\oc-customer-persistence.spec.ts:8:5
+
+# Error details
+
+```
+Error: TEST_CUSTOMER_EMAIL must contain the dynamically registered customer email
+
+expect(received).toBeTruthy()
+
+Received: undefined
+```
+
+# Test source
+
+```ts
+  1  | import dotenv from 'dotenv';
+  2  | import { test, expect } from '@playwright/test';
+  3  | import { executeQuery } from '../../utils/dbClient';
+  4  | 
+  5  | dotenv.config();
+  6  | 
+  7  | test.describe('OpenCart oc_customer Persistence Tests @db', () => {
+  8  |     test('oc_customer row matches the registered customer @master @e2e @db', async () => {
+  9  |         const email = process.env.TEST_CUSTOMER_EMAIL;
+  10 |         const firstName = process.env.TEST_CUSTOMER_FIRST_NAME;
+  11 |         const lastName = process.env.TEST_CUSTOMER_LAST_NAME;
+  12 | 
+> 13 |         expect(email, 'TEST_CUSTOMER_EMAIL must contain the dynamically registered customer email').toBeTruthy();
+     |                                                                                                     ^ Error: TEST_CUSTOMER_EMAIL must contain the dynamically registered customer email
+  14 |         expect(firstName, 'TEST_CUSTOMER_FIRST_NAME must contain the dynamically registered first name').toBeTruthy();
+  15 |         expect(lastName, 'TEST_CUSTOMER_LAST_NAME must contain the dynamically registered last name').toBeTruthy();
+  16 | 
+  17 |         const rows = await executeQuery(
+  18 |             'SELECT firstname, lastname, email, status, date_added FROM oc_customer WHERE email = ? LIMIT 2',
+  19 |             [email],
+  20 |         ) as Array<{
+  21 |             firstname: string;
+  22 |             lastname: string;
+  23 |             email: string;
+  24 |             status: number;
+  25 |             date_added: Date | string | null;
+  26 |         }>;
+  27 | 
+  28 |         expect(rows, `Expected exactly one database row for ${email}`).toHaveLength(1);
+  29 |         expect(rows[0].firstname, 'Database first name mismatch').toBe(firstName);
+  30 |         expect(rows[0].lastname, 'Database last name mismatch').toBe(lastName);
+  31 |         expect(rows[0].email, 'Database email mismatch').toBe(email);
+  32 |         expect(Number(rows[0].status), 'Database customer status mismatch').toBe(1);
+  33 |         expect(rows[0].date_added, 'Database date_added must be populated').not.toBeNull();
+  34 |     });
+  35 | 
+  36 |     test('oc_customer contains the required persistence columns @master @sanity @db', async () => {
+  37 |         const columns = await executeQuery(
+  38 |             `SELECT COLUMN_NAME
+  39 |              FROM INFORMATION_SCHEMA.COLUMNS
+  40 |              WHERE TABLE_SCHEMA = ?
+  41 |                AND TABLE_NAME = 'oc_customer'
+  42 |                AND COLUMN_NAME IN ('firstname', 'lastname', 'email', 'status', 'date_added')`,
+  43 |             [process.env.DB_NAME],
+  44 |         ) as Array<{ COLUMN_NAME: string }>;
+  45 | 
+  46 |         const columnNames = new Set(columns.map((column) => column.COLUMN_NAME));
+  47 |         expect(columnNames).toEqual(
+  48 |             new Set(['firstname', 'lastname', 'email', 'status', 'date_added']),
+  49 |         );
+  50 |     });
+  51 | 
+  52 |     test('email lookup in oc_customer is unique for the registered customer @master @regression @db', async () => {
+  53 |         const email = process.env.TEST_CUSTOMER_EMAIL;
+  54 |         expect(email, 'TEST_CUSTOMER_EMAIL must contain the dynamically registered customer email').toBeTruthy();
+  55 | 
+  56 |         const rows = await executeQuery(
+  57 |             'SELECT customer_id, email FROM oc_customer WHERE email = ?',
+  58 |             [email],
+  59 |         ) as Array<{ customer_id: number; email: string }>;
+  60 | 
+  61 |         expect(rows.length, `Expected one oc_customer row for ${email}, found ${rows.length}`).toBe(1);
+  62 |         expect(rows[0].email, 'Database lookup returned the wrong email').toBe(email);
+  63 |     });
+  64 | });
+  65 | 
+```

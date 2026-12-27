@@ -1,0 +1,87 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: web\opencart-ui-admin-mysql-customer.spec.ts >> Registered customer is consistent across storefront, admin, and MySQL @master @e2e @web @db
+- Location: tests\web\opencart-ui-admin-mysql-customer.spec.ts:8:1
+
+# Error details
+
+```
+Error: locator.fill: Test ended.
+Call log:
+  - waiting for locator('input[name="username"]')
+
+```
+
+# Test source
+
+```ts
+  1  | import { Page, Locator } from '@playwright/test';
+  2  | 
+  3  | export class AdminCustomerPage {
+  4  |     private readonly page: Page;
+  5  |     private readonly usernameInput: Locator;
+  6  |     private readonly passwordInput: Locator;
+  7  |     private readonly loginButton: Locator;
+  8  |     private readonly customersMenu: Locator;
+  9  |     private readonly emailFilter: Locator;
+  10 |     private readonly filterButton: Locator;
+  11 |     private readonly customerRows: Locator;
+  12 | 
+  13 |     constructor(page: Page) {
+  14 |         this.page = page;
+  15 |         // OpenCart admin uses name attributes, not IDs for login form
+  16 |         this.usernameInput = page.locator('input[name="username"]');
+  17 |         this.passwordInput = page.locator('input[name="password"]');
+  18 |         this.loginButton = page.locator('button[type="submit"]');
+  19 |         this.customersMenu = page.locator('#menu-customer > a');
+  20 |         this.emailFilter = page.locator('#input-email');
+  21 |         this.filterButton = page.locator('#button-filter');
+  22 |         this.customerRows = page.locator('#content table tbody tr');
+  23 |     }
+  24 | 
+  25 |     async goto(url: string): Promise<void> {
+  26 |         await this.page.goto(url);
+  27 |     }
+  28 | 
+  29 |     async login(username: string, password: string): Promise<void> {
+> 30 |         await this.usernameInput.fill(username);
+     |                                  ^ Error: locator.fill: Test ended.
+  31 |         await this.passwordInput.fill(password);
+  32 |         await this.loginButton.click();
+  33 |     }
+  34 | 
+  35 |     async openCustomerList(): Promise<void> {
+  36 |         await this.customersMenu.click();
+  37 |         await this.page.locator('#menu-customer li a[href*="customer/customer"]').first().click();
+  38 |     }
+  39 | 
+  40 |     async findCustomerByEmail(email: string): Promise<void> {
+  41 |         await this.emailFilter.fill(email);
+  42 |         await this.filterButton.click();
+  43 |     }
+  44 | 
+  45 |     async openFirstCustomerEditPage(): Promise<string[]> {
+  46 |         await this.customerRows.first().waitFor({ state: 'visible' });
+  47 |         const editLink = this.customerRows.first().locator('a[href*="customer/customer/edit"]').first();
+  48 |         const href = await editLink.getAttribute('href');
+  49 |         await editLink.click();
+  50 |         return href ? [href] : [];
+  51 |     }
+  52 | 
+  53 |     async getCustomerDetails(): Promise<{ firstName: string; lastName: string; email: string; status: string }> {
+  54 |         return {
+  55 |             firstName: await this.page.locator('#input-firstname').inputValue(),
+  56 |             lastName: await this.page.locator('#input-lastname').inputValue(),
+  57 |             email: await this.page.locator('#input-email').inputValue(),
+  58 |             status: await this.page.locator('#input-status').inputValue(),
+  59 |         };
+  60 |     }
+  61 | }
+  62 | 
+```
