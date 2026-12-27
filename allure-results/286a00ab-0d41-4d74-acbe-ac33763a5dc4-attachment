@@ -1,0 +1,149 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: api\crud-workflows.spec.ts >> FakeStore API CRUD Workflows >> User CRUD Workflow @master @regression @api
+- Location: tests\api\crud-workflows.spec.ts:35:5
+
+# Error details
+
+```
+TypeError: _faker.faker.internet.username is not a function
+```
+
+# Test source
+
+```ts
+  1   | import { faker } from '@faker-js/faker';
+  2   | 
+  3   | export class RandomDataUtil {
+  4   |     // ==================== Person ====================
+  5   | 
+  6   |     static getFirstName(): string {
+  7   |         return faker.person.firstName();
+  8   |     }
+  9   | 
+  10  |     static getLastName(): string {
+  11  |         return faker.person.lastName();
+  12  |     }
+  13  | 
+  14  |     static getFullName(): string {
+  15  |         return faker.person.fullName();
+  16  |     }
+  17  | 
+  18  |     static getEmail(): string {
+  19  |         return faker.internet.email();
+  20  |     }
+  21  | 
+  22  |     static getPhoneNumber(): string {
+  23  |         return faker.phone.number();
+  24  |     }
+  25  | 
+  26  |     static getUsername(): string {
+> 27  |         return faker.internet.username();
+      |                               ^ TypeError: _faker.faker.internet.username is not a function
+  28  |     }
+  29  | 
+  30  |     static getPassword(length: number = 10): string {
+  31  |         return faker.internet.password({ length });
+  32  |     }
+  33  | 
+  34  |     static getCountry(): string {
+  35  |         return faker.location.country();
+  36  |     }
+  37  | 
+  38  |     static getState(): string {
+  39  |         return faker.location.state();
+  40  |     }
+  41  | 
+  42  |     static getCity(): string {
+  43  |         return faker.location.city();
+  44  |     }
+  45  | 
+  46  |     static getStreet(): string {
+  47  |         return faker.location.street();
+  48  |     }
+  49  | 
+  50  |     static getStreetAddress(): string {
+  51  |         return faker.location.streetAddress();
+  52  |     }
+  53  | 
+  54  |     static getZipCode(): string {
+  55  |         return faker.location.zipCode();
+  56  |     }
+  57  | 
+  58  |     static getLatitude(): string {
+  59  |         return faker.location.latitude().toString();
+  60  |     }
+  61  | 
+  62  |     static getLongitude(): string {
+  63  |         return faker.location.longitude().toString();
+  64  |     }
+  65  | 
+  66  |     // ==================== Date & Time ====================
+  67  | 
+  68  |     static getCurrentDate(): string {
+  69  |         return faker.date.recent().toISOString().split('T')[0];
+  70  |     }
+  71  | 
+  72  |     static getRecentDate(days: number = 10): string {
+  73  |         return faker.date.recent({ days }).toISOString().split('T')[0];
+  74  |     }
+  75  | 
+  76  |     static getFutureDate(years: number = 1): string {
+  77  |         return faker.date.future({ years }).toISOString().split('T')[0];
+  78  |     }
+  79  | 
+  80  |     static getPastDate(years: number = 1): string {
+  81  |         return faker.date.past({ years }).toISOString().split('T')[0];
+  82  |     }
+  83  | 
+  84  |     // ==================== Commerce ====================
+  85  | 
+  86  |     static getProductName(): string {
+  87  |         return faker.commerce.productName();
+  88  |     }
+  89  | 
+  90  |     static getProductDescription(): string {
+  91  |         return faker.commerce.productDescription();
+  92  |     }
+  93  | 
+  94  |     static getProductPrice(): string {
+  95  |         return faker.commerce.price({ min: 1, max: 500, dec: 2 });
+  96  |     }
+  97  | 
+  98  |     static getDepartment(): string {
+  99  |         return faker.commerce.department();
+  100 |     }
+  101 | 
+  102 |     static getImageUrl(): string {
+  103 |         return faker.image.url();
+  104 |     }
+  105 | 
+  106 |     static getNumber(): number {
+  107 |         return faker.number.int({ min: 1, max: 999 });
+  108 |     }
+  109 | 
+  110 |     // ==================== API Payload Generators ====================
+  111 | 
+  112 |     static generateCustomerRegistrationPayload() {
+  113 |         return {
+  114 |             firstName: this.getFirstName(),
+  115 |             lastName: this.getLastName(),
+  116 |             email: this.getEmail(),
+  117 |             telephone: this.getPhoneNumber(),
+  118 |             password: this.getPassword(10)
+  119 |         };
+  120 |     }
+  121 | 
+  122 |     static generateInvalidLoginPayload() {
+  123 |         return {
+  124 |             username: this.getUsername(),
+  125 |             password: this.getPassword()
+  126 |         };
+  127 |     }
+```

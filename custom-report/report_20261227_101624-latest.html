@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Playwright Custom Report - 20261227_101624</title>
+  <style>
+    :root { color-scheme: light; --green:#16a34a; --red:#dc2626; --amber:#d97706; --blue:#2563eb; --ink:#172033; }
+    body { margin:0; font-family:Segoe UI,Arial,sans-serif; background:#f3f6fa; color:#1f2937; }
+    header { padding:22px 32px; background:var(--ink); color:white; }
+    header h1 { margin:0 0 6px; }
+    .meta { color:#cbd5e1; font-size:13px; }
+    .summary { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:12px; padding:20px 32px 0; }
+    .card { background:white; border-radius:10px; padding:16px; box-shadow:0 2px 8px rgba(15,23,42,.08); }
+    .card strong { display:block; font-size:28px; }
+    main { padding:20px 32px 32px; }
+    .toolbar { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+    input { width:min(420px,60vw); padding:9px 12px; border:1px solid #cbd5e1; border-radius:7px; }
+    table { width:100%; border-collapse:collapse; background:white; box-shadow:0 2px 8px rgba(15,23,42,.08); }
+    th,td { padding:10px 12px; border-bottom:1px solid #e2e8f0; text-align:left; vertical-align:top; }
+    th { background:#eaf0f7; }
+    tr.failed { background:#fff1f2; } tr.passed { background:#f0fdf4; } tr.timedOut { background:#fff7ed; }
+    .status { font-weight:bold; text-transform:uppercase; } .passed .status{color:var(--green)} .failed .status{color:var(--red)} .skipped .status{color:var(--amber)} .timedOut .status{color:#ea580c}
+    .badge { display:inline-block; border-radius:999px; padding:2px 8px; background:#e2e8f0; font-size:12px; }
+    pre { white-space:pre-wrap; background:#111827; color:#fecaca; padding:10px; border-radius:7px; max-height:220px; overflow:auto; }
+    details { margin-top:8px; } img { max-width:360px; border:1px solid #cbd5e1; margin:4px; }
+  </style>
+</head>
+<body>
+  <header><h1>🎭 Playwright Automation - Real-Time Report</h1><div class="meta">Run 20261227_101624 · Started 12/27/2026, 10:16:24 AM · Environment LOCAL</div></header>
+  <section class="summary">
+    <div class="card"><strong>0</strong>Total</div><div class="card"><strong>0</strong>Passed</div>
+    <div class="card"><strong>0</strong>Failed</div><div class="card"><strong>0</strong>Skipped</div>
+    <div class="card"><strong>0</strong>Timed out</div>
+  </section>
+  <main><div class="toolbar"><strong>Test Results</strong><input id="filter" placeholder="Filter tests..."></div>
+  <table><thead><tr><th>Test</th><th>Status</th><th>Duration</th><th>Retry</th><th>File</th></tr></thead><tbody id="rows"></tbody></table></main>
+  <script>
+    const report = {"runId":"20261227_101624","startedAt":"2026-12-27T04:46:24.283Z","endedAt":"2026-12-27T04:46:24.371Z","duration":88,"tests":[],"suiteStats":{"total":0,"passed":0,"failed":0,"skipped":0,"flaky":0},"chartData":{"status":{"passed":0,"failed":0,"skipped":0,"timedOut":0,"broken":0,"unknown":0},"passRate":0,"severity":{"blocker":{"passed":0,"failed":0,"skipped":0,"broken":0},"critical":{"passed":0,"failed":0,"skipped":0,"broken":0},"normal":{"passed":0,"failed":0,"skipped":0,"broken":0},"minor":{"passed":0,"failed":0,"skipped":0,"broken":0},"trivial":{"passed":0,"failed":0,"skipped":0,"broken":0}},"durationBuckets":[{"label":"\u003c 1s","count":0},{"label":"1-3s","count":0},{"label":"3-10s","count":0},{"label":"\u003e 10s","count":0}],"durationTrend":[]}};
+    const root = document.getElementById('rows');
+    function escapeHtml(value){return String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":"&#039;"}[c]));}
+    function render(filter=''){
+      root.innerHTML='';
+      for(const test of report.tests.filter(t=>(t.fullTitle+' '+t.file).toLowerCase().includes(filter.toLowerCase()))){
+        const tr=document.createElement('tr'); tr.className=test.status;
+        tr.innerHTML='<td><strong>'+escapeHtml(test.fullTitle)+'</strong>'+
+          (test.error?'<pre>'+escapeHtml(test.error)+'\n'+escapeHtml(test.errorStack||'')+'</pre>':'')+
+          (test.screenshots?.length?test.screenshots.map(s=>'<img src="../'+escapeHtml(s.path)+'" alt="screenshot">').join(''):'')+
+          (test.steps?.length?'<details><summary>Steps ('+test.steps.length+')</summary>'+test.steps.map(s=>'<div>'+escapeHtml(s.title)+' · '+escapeHtml(s.status)+' · '+s.duration+'ms</div>').join('')+'</details>':'')+
+          '</td><td><span class="status">'+escapeHtml(test.status)+'</span></td><td>'+test.duration+'ms</td><td>'+test.retry+'</td><td>'+escapeHtml(test.file)+'</td>';
+        root.appendChild(tr);
+      }
+    }
+    document.getElementById('filter').addEventListener('input',e=>render(e.target.value));
+    render();
+  </script>
+</body></html>

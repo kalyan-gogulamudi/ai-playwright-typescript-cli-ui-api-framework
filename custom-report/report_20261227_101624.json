@@ -1,0 +1,76 @@
+{
+  "runId": "20261227_101624",
+  "startedAt": "2026-12-27T04:46:24.283Z",
+  "endedAt": "2026-12-27T04:46:24.372Z",
+  "duration": 89,
+  "tests": [],
+  "suiteStats": {
+    "total": 0,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0,
+    "flaky": 0
+  },
+  "chartData": {
+    "status": {
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "timedOut": 0,
+      "broken": 0,
+      "unknown": 0
+    },
+    "passRate": 0,
+    "severity": {
+      "blocker": {
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "broken": 0
+      },
+      "critical": {
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "broken": 0
+      },
+      "normal": {
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "broken": 0
+      },
+      "minor": {
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "broken": 0
+      },
+      "trivial": {
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "broken": 0
+      }
+    },
+    "durationBuckets": [
+      {
+        "label": "< 1s",
+        "count": 0
+      },
+      {
+        "label": "1-3s",
+        "count": 0
+      },
+      {
+        "label": "3-10s",
+        "count": 0
+      },
+      {
+        "label": "> 10s",
+        "count": 0
+      }
+    ],
+    "durationTrend": []
+  }
+}

@@ -1,0 +1,515 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: web\opencart-store.spec.ts >> Product search flow @master @sanity @regression @web
+- Location: tests\web\opencart-store.spec.ts:128:1
+
+# Error details
+
+```
+Error: expect(received).toBeTruthy()
+
+Received: false
+```
+
+# Page snapshot
+
+```yaml
+- generic [active] [ref=f1e1]:
+  - navigation [ref=f1e2]:
+    - generic [ref=f1e3]:
+      - button "$ Currency " [ref=f1e7] [cursor=pointer]:
+        - strong [ref=f1e8]: $
+        - text: Currency
+        - generic [ref=f1e9]: 
+      - list [ref=f1e11]:
+        - listitem [ref=f1e12]:
+          - link "" [ref=f1e13] [cursor=pointer]:
+            - /url: index.php?route=information/contact
+          - text: "123456789"
+        - listitem [ref=f1e15]:
+          - link " My Account" [ref=f1e16] [cursor=pointer]:
+            - /url: index.php?route=account/account
+            - generic [ref=f1e17]: 
+            - text: My Account
+        - listitem [ref=f1e19]:
+          - link " Wish List (0)" [ref=f1e20] [cursor=pointer]:
+            - /url: index.php?route=account/wishlist
+            - generic [ref=f1e21]: 
+            - text: Wish List (0)
+        - listitem [ref=f1e22]:
+          - link " Shopping Cart" [ref=f1e23] [cursor=pointer]:
+            - /url: index.php?route=checkout/cart
+            - generic [ref=f1e24]: 
+            - text: Shopping Cart
+        - listitem [ref=f1e25]:
+          - link " Checkout" [ref=f1e26] [cursor=pointer]:
+            - /url: index.php?route=checkout/checkout
+            - generic [ref=f1e27]: 
+            - text: Checkout
+  - banner [ref=f1e28]:
+    - generic [ref=f1e30]:
+      - heading [level=1] [ref=f1e33]:
+        - link "Qafox.com" [ref=f1e34] [cursor=pointer]:
+          - /url: index.php?route=common/home
+      - generic [ref=f1e36]:
+        - textbox "Search" [ref=f1e37]: MacBook
+        - button "" [ref=f1e39] [cursor=pointer]
+      - button " 0 item(s) - $0.00" [ref=f1e43] [cursor=pointer]:
+        - generic [ref=f1e44]: 
+        - text: 0 item(s) - $0.00
+  - navigation [ref=f1e46]:
+    - generic: 
+    - list [ref=f1e48]:
+      - listitem [ref=f1e49]:
+        - link "Desktops" [ref=f1e50] [cursor=pointer]:
+          - /url: index.php?route=product/category&path=20
+      - listitem [ref=f1e51]:
+        - link "Laptops & Notebooks" [ref=f1e52] [cursor=pointer]:
+          - /url: index.php?route=product/category&path=18
+      - listitem [ref=f1e53]:
+        - link "Components" [ref=f1e54] [cursor=pointer]:
+          - /url: index.php?route=product/category&path=25
+      - listitem [ref=f1e55]:
+        - link "Tablets" [ref=f1e56] [cursor=pointer]:
+          - /url: index.php?route=product/category&path=57
+      - listitem [ref=f1e57]:
+        - link "Software" [ref=f1e58] [cursor=pointer]:
+          - /url: index.php?route=product/category&path=17
+      - listitem [ref=f1e59]:
+        - link "Phones & PDAs" [ref=f1e60] [cursor=pointer]:
+          - /url: index.php?route=product/category&path=24
+      - listitem [ref=f1e61]:
+        - link "Cameras" [ref=f1e62] [cursor=pointer]:
+          - /url: index.php?route=product/category&path=33
+      - listitem [ref=f1e63]:
+        - link "MP3 Players" [ref=f1e64] [cursor=pointer]:
+          - /url: index.php?route=product/category&path=34
+  - generic [ref=f1e65]:
+    - list [ref=f1e66]:
+      - listitem [ref=f1e67]:
+        - link "" [ref=f1e68] [cursor=pointer]:
+          - /url: index.php?route=common/home
+      - listitem [ref=f1e70]:
+        - link "Search" [ref=f1e71] [cursor=pointer]:
+          - /url: index.php?route=product/search&search=MacBook
+    - generic [ref=f1e73]:
+      - heading "Search - MacBook" [level=1] [ref=f1e74]
+      - generic [ref=f1e75]: Search Criteria
+      - generic [ref=f1e76]:
+        - textbox "Search Criteria" [ref=f1e78]:
+          - /placeholder: Keywords
+          - text: MacBook
+        - combobox [ref=f1e80]:
+          - option "All Categories" [selected]
+          - option "Desktops"
+          - option "PC"
+          - option "Mac"
+          - option "Laptops & Notebooks"
+          - option "Macs"
+          - option "Windows"
+          - option "Components"
+          - option "Mice and Trackballs"
+          - option "Monitors"
+          - option "test 1"
+          - option "test 2"
+          - option "Printers"
+          - option "Scanners"
+          - option "Web Cameras"
+          - option "Tablets"
+          - option "Software"
+          - option "Phones & PDAs"
+          - option "Cameras"
+          - option "MP3 Players"
+          - option "test 11"
+          - option "test 12"
+          - option "test 15"
+          - option "test 16"
+          - option "test 17"
+          - option "test 18"
+          - option "test 19"
+          - option "test 20"
+          - option "test 25"
+          - option "test 21"
+          - option "test 22"
+          - option "test 23"
+          - option "test 24"
+          - option "test 4"
+          - option "test 5"
+          - option "test 6"
+          - option "test 7"
+          - option "test 8"
+          - option "test 9"
+        - generic [ref=f1e82] [cursor=pointer]:
+          - checkbox "Search in subcategories" [disabled] [ref=f1e83]
+          - text: Search in subcategories
+      - paragraph [ref=f1e84]:
+        - generic [ref=f1e85] [cursor=pointer]:
+          - checkbox "Search in product descriptions" [ref=f1e86]
+          - text: Search in product descriptions
+      - button "Search" [ref=f1e87] [cursor=pointer]
+      - heading "Products meeting the search criteria" [level=2] [ref=f1e88]
+      - generic [ref=f1e89]:
+        - generic [ref=f1e91]:
+          - button "" [ref=f1e92] [cursor=pointer]
+          - button "" [ref=f1e94] [cursor=pointer]
+        - link "Product Compare (0)" [ref=f1e98] [cursor=pointer]:
+          - /url: index.php?route=product/compare
+        - generic [ref=f1e100]:
+          - generic [ref=f1e101]: "Sort By:"
+          - combobox "Sort By:" [ref=f1e102]:
+            - option "Default" [selected]
+            - option "Name (A - Z)"
+            - option "Name (Z - A)"
+            - option "Price (Low > High)"
+            - option "Price (High > Low)"
+            - option "Rating (Highest)"
+            - option "Rating (Lowest)"
+            - option "Model (A - Z)"
+            - option "Model (Z - A)"
+        - generic [ref=f1e104]:
+          - generic [ref=f1e105]: "Show:"
+          - combobox "Show:" [ref=f1e106]:
+            - option "20" [selected]
+            - option "25"
+            - option "50"
+            - option "75"
+            - option "100"
+      - generic [ref=f1e107]:
+        - generic [ref=f1e109]:
+          - link [ref=f1e111] [cursor=pointer]:
+            - /url: index.php?route=product/product&product_id=43&search=MacBook
+            - img "MacBook" [ref=f1e112]
+          - generic [ref=f1e113]:
+            - generic [ref=f1e114]:
+              - heading [level=4] [ref=f1e115]:
+                - link "MacBook" [ref=f1e116] [cursor=pointer]:
+                  - /url: index.php?route=product/product&product_id=43&search=MacBook
+              - paragraph [ref=f1e117]: Intel Core 2 Duo processor Powered by an Intel Core 2 Duo processor at speeds up to 2.16GHz, t..
+              - paragraph [ref=f1e118]:
+                - text: $602.00
+                - generic [ref=f1e119]: Ex Tax:$500.00
+            - generic [ref=f1e120]:
+              - button " Add to Cart" [ref=f1e121] [cursor=pointer]:
+                - generic [ref=f1e122]: 
+                - text: Add to Cart
+              - button "" [ref=f1e123] [cursor=pointer]
+              - button "" [ref=f1e125] [cursor=pointer]
+        - generic [ref=f1e128]:
+          - link [ref=f1e130] [cursor=pointer]:
+            - /url: index.php?route=product/product&product_id=44&search=MacBook
+            - img "MacBook Air" [ref=f1e131]
+          - generic [ref=f1e132]:
+            - generic [ref=f1e133]:
+              - heading [level=4] [ref=f1e134]:
+                - link "MacBook Air" [ref=f1e135] [cursor=pointer]:
+                  - /url: index.php?route=product/product&product_id=44&search=MacBook
+              - paragraph [ref=f1e136]: MacBook Air is ultrathin, ultraportable, and ultra unlike anything else. But you don’t lose in..
+              - paragraph [ref=f1e137]:
+                - text: $1,202.00
+                - generic [ref=f1e138]: Ex Tax:$1,000.00
+            - generic [ref=f1e139]:
+              - button " Add to Cart" [ref=f1e140] [cursor=pointer]:
+                - generic [ref=f1e141]: 
+                - text: Add to Cart
+              - button "" [ref=f1e142] [cursor=pointer]
+              - button "" [ref=f1e144] [cursor=pointer]
+        - generic [ref=f1e147]:
+          - link [ref=f1e149] [cursor=pointer]:
+            - /url: index.php?route=product/product&product_id=45&search=MacBook
+            - img "MacBook Pro" [ref=f1e150]
+          - generic [ref=f1e151]:
+            - generic [ref=f1e152]:
+              - heading [level=4] [ref=f1e153]:
+                - link "MacBook Pro" [ref=f1e154] [cursor=pointer]:
+                  - /url: index.php?route=product/product&product_id=45&search=MacBook
+              - paragraph [ref=f1e155]: Latest Intel mobile architecture Powered by the most advanced mobile processors from Intel, ..
+              - paragraph [ref=f1e156]:
+                - text: $2,000.00
+                - generic [ref=f1e157]: Ex Tax:$2,000.00
+            - generic [ref=f1e158]:
+              - button " Add to Cart" [ref=f1e159] [cursor=pointer]:
+                - generic [ref=f1e160]: 
+                - text: Add to Cart
+              - button "" [ref=f1e161] [cursor=pointer]
+              - button "" [ref=f1e163] [cursor=pointer]
+      - generic [ref=f1e165]: Showing 1 to 3 of 3 (1 Pages)
+  - contentinfo [ref=f1e168]:
+    - generic [ref=f1e169]:
+      - generic [ref=f1e170]:
+        - generic [ref=f1e171]:
+          - heading "Information" [level=5] [ref=f1e172]
+          - list [ref=f1e173]:
+            - listitem [ref=f1e174]:
+              - link "About Us" [ref=f1e175] [cursor=pointer]:
+                - /url: index.php?route=information/information&information_id=4
+            - listitem [ref=f1e176]:
+              - link "Delivery Information" [ref=f1e177] [cursor=pointer]:
+                - /url: index.php?route=information/information&information_id=6
+            - listitem [ref=f1e178]:
+              - link "Privacy Policy" [ref=f1e179] [cursor=pointer]:
+                - /url: index.php?route=information/information&information_id=3
+            - listitem [ref=f1e180]:
+              - link "Terms & Conditions" [ref=f1e181] [cursor=pointer]:
+                - /url: index.php?route=information/information&information_id=5
+        - generic [ref=f1e182]:
+          - heading "Customer Service" [level=5] [ref=f1e183]
+          - list [ref=f1e184]:
+            - listitem [ref=f1e185]:
+              - link "Contact Us" [ref=f1e186] [cursor=pointer]:
+                - /url: index.php?route=information/contact
+            - listitem [ref=f1e187]:
+              - link "Returns" [ref=f1e188] [cursor=pointer]:
+                - /url: index.php?route=account/return/add
+            - listitem [ref=f1e189]:
+              - link "Site Map" [ref=f1e190] [cursor=pointer]:
+                - /url: index.php?route=information/sitemap
+        - generic [ref=f1e191]:
+          - heading "Extras" [level=5] [ref=f1e192]
+          - list [ref=f1e193]:
+            - listitem [ref=f1e194]:
+              - link "Brands" [ref=f1e195] [cursor=pointer]:
+                - /url: index.php?route=product/manufacturer
+            - listitem [ref=f1e196]:
+              - link "Gift Certificates" [ref=f1e197] [cursor=pointer]:
+                - /url: index.php?route=account/voucher
+            - listitem [ref=f1e198]:
+              - link "Affiliate" [ref=f1e199] [cursor=pointer]:
+                - /url: index.php?route=affiliate/login
+            - listitem [ref=f1e200]:
+              - link "Specials" [ref=f1e201] [cursor=pointer]:
+                - /url: index.php?route=product/special
+        - generic [ref=f1e202]:
+          - heading "My Account" [level=5] [ref=f1e203]
+          - list [ref=f1e204]:
+            - listitem [ref=f1e205]:
+              - link "My Account" [ref=f1e206] [cursor=pointer]:
+                - /url: index.php?route=account/account
+            - listitem [ref=f1e207]:
+              - link "Order History" [ref=f1e208] [cursor=pointer]:
+                - /url: index.php?route=account/order
+            - listitem [ref=f1e209]:
+              - link "Wish List" [ref=f1e210] [cursor=pointer]:
+                - /url: index.php?route=account/wishlist
+            - listitem [ref=f1e211]:
+              - link "Newsletter" [ref=f1e212] [cursor=pointer]:
+                - /url: index.php?route=account/newsletter
+      - separator [ref=f1e213]
+      - paragraph [ref=f1e214]:
+        - text: Powered By
+        - link "OpenCart" [ref=f1e215] [cursor=pointer]:
+          - /url: http://www.opencart.com/
+        - text: Qafox.com © 2026
+```
+
+# Test source
+
+```ts
+  39  |             firstName: RandomDataUtil.getFirstName(),
+  40  |             lastName: RandomDataUtil.getLastName(),
+  41  |             email: uniqueEmail,
+  42  |             telephone: '1234567890',
+  43  |             password: 'Test@123456',
+  44  |         });
+  45  |     });
+  46  | 
+  47  |     await test.step('3) Verify registration success', async () => {
+  48  |         expect(await accountPage.isAccountCreatedPageExists()).toBeTruthy();
+  49  |         await page.getByText('Account').first().waitFor();
+  50  |         expect(await accountPage.isMyAccountPageExists()).toBeTruthy();
+  51  |     });
+  52  | 
+  53  |     console.log('✅ Customer registration completed successfully!');
+  54  | });
+  55  | 
+  56  | test('Valid login flow @master @sanity @regression @web', async ({
+  57  |     homePage,
+  58  |     loginPage,
+  59  |     accountPage,
+  60  | }) => {
+  61  |     await test.step('1) Navigate to login', async () => {
+  62  |         await homePage.goto();
+  63  |         await homePage.clickLogin();
+  64  |         expect(await loginPage.isLoginPageExists()).toBeTruthy();
+  65  |     });
+  66  | 
+  67  |     await test.step('2) Submit valid credentials', async () => {
+  68  |         const credentials = Helper.getLoginDetails();
+  69  |         await loginPage.login(credentials.email, credentials.password);
+  70  |     });
+  71  | 
+  72  |     await test.step('3) Verify My Account dashboard', async () => {
+  73  |         expect(await accountPage.isMyAccountPageExists()).toBeTruthy();
+  74  |     });
+  75  | 
+  76  |     console.log('✅ Valid login completed successfully!');
+  77  | });
+  78  | 
+  79  | test('Invalid login flow @master @sanity @regression @web', async ({
+  80  |     homePage,
+  81  |     loginPage,
+  82  | }) => {
+  83  |     await test.step('1) Navigate to login', async () => {
+  84  |         await homePage.goto();
+  85  |         await homePage.clickLogin();
+  86  |     });
+  87  | 
+  88  |     await test.step('2) Submit invalid credentials', async () => {
+  89  |         await loginPage.login('abcxyz@xyz.com', 'abcxyx');
+  90  |     });
+  91  | 
+  92  |     await test.step('3) Verify authentication failure', async () => {
+  93  |         expect(await loginPage.isInvalidLoginWarningVisible()).toBeTruthy();
+  94  |         expect(loginPage.isLoginPageExists()).resolves.toBeTruthy();
+  95  |     });
+  96  | 
+  97  |     console.log('✅ Invalid login was rejected with the expected warning!');
+  98  | });
+  99  | 
+  100 | test('Logout flow @master @sanity @regression @web', async ({
+  101 |     homePage,
+  102 |     loginPage,
+  103 |     accountPage,
+  104 |     logoutPage,
+  105 | }) => {
+  106 |     await test.step('1) Log in with valid credentials', async () => {
+  107 |         await homePage.goto();
+  108 |         await homePage.clickLogin();
+  109 |         const credentials = Helper.getLoginDetails();
+  110 |         await loginPage.login(credentials.email, credentials.password);
+  111 |         expect(await accountPage.isMyAccountPageExists()).toBeTruthy();
+  112 |     });
+  113 | 
+  114 |     await test.step('2) Open logout', async () => {
+  115 |         await accountPage.clickLogout();
+  116 |         expect(await logoutPage.isLogoutPageExists()).toBeTruthy();
+  117 |     });
+  118 | 
+  119 |     await test.step('3) Continue and verify logout', async () => {
+  120 |         await logoutPage.clickContinue();
+  121 |         await homePage.goto();
+  122 |         expect(await homePage.isAuthenticatedMenuVisible()).toBeFalsy();
+  123 |     });
+  124 | 
+  125 |     console.log('✅ Logout completed successfully!');
+  126 | });
+  127 | 
+  128 | test('Product search flow @master @sanity @regression @web', async ({
+  129 |     homePage,
+  130 |     searchPage,
+  131 | }) => {
+  132 |     await test.step('1) Search for MacBook', async () => {
+  133 |         await homePage.goto();
+  134 |         await homePage.search('MacBook');
+  135 |     });
+  136 | 
+  137 |     await test.step('2) Verify search results', async () => {
+  138 |         expect(await searchPage.isSearchResultsPageExists()).toBeTruthy();
+> 139 |         expect(await searchPage.isProductVisible('MacBook')).toBeTruthy();
+      |                                                              ^ Error: expect(received).toBeTruthy()
+  140 |     });
+  141 | 
+  142 |     console.log('✅ Product search returned the expected MacBook!');
+  143 | });
+  144 | 
+  145 | test('Add product to cart @master @sanity @regression @web', async ({
+  146 |     homePage,
+  147 |     searchPage,
+  148 |     productPage,
+  149 |     cartPage,
+  150 | }) => {
+  151 |     await test.step('1) Find and open MacBook', async () => {
+  152 |         await homePage.goto();
+  153 |         await homePage.search('MacBook');
+  154 |         await searchPage.openProduct('MacBook');
+  155 |         expect(await productPage.isProductPageExists('MacBook')).toBeTruthy();
+  156 |     });
+  157 | 
+  158 |     await test.step('2) Add one MacBook to the cart', async () => {
+  159 |         await productPage.addToCart(1);
+  160 |         expect(await productPage.isSuccessMessageVisible()).toBeTruthy();
+  161 |     });
+  162 | 
+  163 |     await test.step('3) Verify the cart', async () => {
+  164 |         await cartPage.goto();
+  165 |         expect(await cartPage.isCartPageExists()).toBeTruthy();
+  166 |         expect(await cartPage.isProductVisible('MacBook')).toBeTruthy();
+  167 |         expect(await cartPage.getQuantity('MacBook')).toBe('1');
+  168 |         expect(await cartPage.getUnitPrice('MacBook')).toBe('$602.00');
+  169 |     });
+  170 | 
+  171 |     console.log('✅ MacBook was added to the cart with quantity 1!');
+  172 | });
+  173 | 
+  174 | test('End-to-end shopping journey @master @sanity @regression @web', async ({
+  175 |     page,
+  176 |     homePage,
+  177 |     registrationPage,
+  178 |     accountPage,
+  179 |     loginPage,
+  180 |     logoutPage,
+  181 |     searchPage,
+  182 |     productPage,
+  183 |     cartPage,
+  184 | }) => {
+  185 |     await test.step('1) Register a new customer', async () => {
+  186 |         await homePage.goto();
+  187 |         await homePage.clickRegister();
+  188 |         const uniqueEmail = `e2e_${Date.now()}_${RandomDataUtil.getNumber()}@example.com`;
+  189 |         await registrationPage.register({
+  190 |             firstName: RandomDataUtil.getFirstName(),
+  191 |             lastName: RandomDataUtil.getLastName(),
+  192 |             email: uniqueEmail,
+  193 |             telephone: '1234567890',
+  194 |             password: 'Test@123456',
+  195 |         });
+  196 |         expect(await accountPage.isAccountCreatedPageExists()).toBeTruthy();
+  197 |         await page.evaluate(() => localStorage.clear());
+  198 | 
+  199 |         await accountPage.clickLogout();
+  200 |         expect(await logoutPage.isLogoutPageExists()).toBeTruthy();
+  201 |         await logoutPage.clickContinue();
+  202 | 
+  203 |         await homePage.goto();
+  204 |         await homePage.clickLogin();
+  205 |         await loginPage.login(uniqueEmail, 'Test@123456');
+  206 |         expect(await accountPage.isMyAccountPageExists()).toBeTruthy();
+  207 |     });
+  208 | 
+  209 |     await test.step('2) Search and add MacBook', async () => {
+  210 |         await homePage.goto();
+  211 |         await homePage.search('MacBook');
+  212 |         await searchPage.openProduct('MacBook');
+  213 |         await productPage.addToCart(1);
+  214 |         expect(await productPage.isSuccessMessageVisible()).toBeTruthy();
+  215 |     });
+  216 | 
+  217 |     await test.step('3) Validate complete cart journey', async () => {
+  218 |         await cartPage.goto();
+  219 |         expect(await cartPage.isProductVisible('MacBook')).toBeTruthy();
+  220 |         expect(await cartPage.getQuantity('MacBook')).toBe('1');
+  221 |         expect(await cartPage.getUnitPrice('MacBook')).toBe('$602.00');
+  222 |         expect(await cartPage.getCartTotal()).not.toBe('');
+  223 |     });
+  224 | 
+  225 |     console.log('✅ End-to-end OpenCart shopping journey completed successfully!');
+  226 | });
+  227 | 
+  228 | const loginDataPath = path.join(process.cwd(), 'testdata', 'opencart_logindata.json');
+  229 | const loginData = DataProvider.readJson(loginDataPath) as LoginDataRow[];
+  230 | 
+  231 | for (const row of loginData) {
+  232 |     test(`${row.testName} @master @datadriven @web`, async ({
+  233 |         homePage,
+  234 |         loginPage,
+  235 |         accountPage,
+  236 |     }) => {
+  237 |         await test.step(`Open login and submit ${row.testName}`, async () => {
+  238 |             await homePage.goto();
+  239 |             await homePage.clickLogin();
+```

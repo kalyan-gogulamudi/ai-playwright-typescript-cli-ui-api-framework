@@ -1,0 +1,68 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: api\auth.spec.ts >> Authentication API Tests >> POST - Successful Login @master @sanity @api
+- Location: tests\api\auth.spec.ts:10:5
+
+# Error details
+
+```
+Error: Valid login should return status 201
+
+expect(received).toBe(expected) // Object.is equality
+
+Expected: 201
+Received: 401
+```
+
+# Test source
+
+```ts
+  1  | import { test, expect } from '@playwright/test';
+  2  | import dotenv from 'dotenv';
+  3  | import { Routes } from '../../api/endpoints/routes';
+  4  | 
+  5  | dotenv.config();
+  6  | 
+  7  | test.describe('Authentication API Tests', () => {
+  8  |     const BASE_URL = process.env.API_BASE_URL || Routes.BASE_URL;
+  9  | 
+  10 |     test('POST - Successful Login @master @sanity @api', async ({ request }) => {
+  11 |         const response = await request.post(`${BASE_URL}${Routes.AUTH_LOGIN}`, {
+  12 |             data: {
+  13 |                 username: process.env.USERNAME,
+  14 |                 password: process.env.PASSWORD
+  15 |             }
+  16 |         });
+  17 | 
+> 18 |         expect(response.status(), 'Valid login should return status 201').toBe(201);
+     |                                                                           ^ Error: Valid login should return status 201
+  19 | 
+  20 |         const body = await response.json();
+  21 |         expect(typeof body.token, 'Authentication token should be a string').toBe('string');
+  22 |         expect(body.token.trim().length, 'Authentication token should not be empty').toBeGreaterThan(0);
+  23 |     });
+  24 | 
+  25 |     test('POST - Invalid Login @master @negative @api', async ({ request }) => {
+  26 |         const response = await request.post(`${BASE_URL}${Routes.AUTH_LOGIN}`, {
+  27 |             data: {
+  28 |                 username: 'invalid-user',
+  29 |                 password: 'invalid-password'
+  30 |             }
+  31 |         });
+  32 | 
+  33 |         expect(response.status(), 'Invalid login should return status 401').toBe(401);
+  34 | 
+  35 |         const body = await response.json();
+  36 |         expect(body, 'Invalid login should contain the authentication error').toEqual({
+  37 |             username: 'username or password is incorrect'
+  38 |         });
+  39 |     });
+  40 | });
+  41 | 
+```

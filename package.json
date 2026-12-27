@@ -1,0 +1,24 @@
+{
+  "name": "playwright_opencart_ai",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {},
+  "keywords": [],
+  "type": "commonjs",
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@faker-js/faker": "^8.4.1",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "ajv": "^6.15.1",
+    "allure-playwright": "^2.15.1",
+    "csv-parse": "^5.6.0",
+    "luxon": "^3.7.2"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "mysql2": "^3.27.0",
+    "xlsx": "^0.18.5"
+  }
+}

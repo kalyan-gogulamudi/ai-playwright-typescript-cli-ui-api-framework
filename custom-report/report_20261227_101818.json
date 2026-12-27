@@ -1,0 +1,302 @@
+{
+  "runId": "20261227_101818",
+  "startedAt": "2026-12-27T04:48:18.707Z",
+  "endedAt": "2026-12-27T04:48:30.662Z",
+  "duration": 11955,
+  "tests": [
+    {
+      "id": "a30a6eba6312f6b87ea5-c9f3a09ffe0203704d7e",
+      "title": "has title",
+      "fullTitle": "example.spec.ts > has title",
+      "file": "tests/example.spec.ts",
+      "describePath": [
+        "example.spec.ts"
+      ],
+      "location": "D:\\projects\\Playwright_OpenCart_AI\\tests\\example.spec.ts:3:1",
+      "duration": 6641,
+      "status": "passed",
+      "retry": 0,
+      "screenshots": [],
+      "steps": [
+        {
+          "title": "Before Hooks",
+          "category": "hook",
+          "duration": 1064,
+          "status": "passed",
+          "error": "",
+          "stackTrace": "",
+          "startTime": "2026-12-27T04:48:19.407Z",
+          "consoleLogs": [],
+          "stepIndex": 1
+        },
+        {
+          "title": "Launch browser",
+          "category": "pw:api",
+          "duration": 564,
+          "status": "passed",
+          "error": "",
+          "stackTrace": "",
+          "startTime": "2026-12-27T04:48:19.413Z",
+          "consoleLogs": [],
+          "stepIndex": 2
+        },
+        {
+          "title": "Create context",
+          "category": "pw:api",
+          "duration": 15,
+          "status": "passed",
+          "error": "",
+          "stackTrace": "",
+          "startTime": "2026-12-27T04:48:19.981Z",
+          "consoleLogs": [],
+          "stepIndex": 3
+        },
+        {
+          "title": "Create page",
+          "category": "pw:api",
+          "duration": 468,
+          "status": "passed",
+          "error": "",
+          "stackTrace": "",
+          "startTime": "2026-12-27T04:48:20.002Z",
+          "consoleLogs": [],
+          "stepIndex": 4
+        },
+        {
+          "title": "Navigate",
+          "category": "pw:api",
+          "duration": 6013,
+          "status": "passed",
+          "error": "",
+          "stackTrace": "",
+          "startTime": "2026-12-27T04:48:20.472Z",
+          "consoleLogs": [],
+          "stepIndex": 5
+        },
+        {
+          "title": "Expect \"toHaveTitle\"",
+          "category": "expect",
+          "duration": 94,
+          "status": "passed",
+          "error": "",
+          "stackTrace": "",
+          "startTime": "2026-12-27T04:48:26.501Z",
+          "consoleLogs": [],
+          "stepIndex": 6
+        },
+        {
+          "title": "After Hooks",
+          "category": "hook",
+          "duration": 27,
+          "status": "passed",
+          "error": "",
+          "stackTrace": "",
+          "startTime": "2026-12-27T04:48:26.595Z",
+          "consoleLogs": [],
+          "stepIndex": 7
+        },
+        {
+          "title": "Close context",
+          "category": "pw:api",
+          "duration": 19,
+          "status": "passed",
+          "error": "",
+          "stackTrace": "",
+          "startTime": "2026-12-27T04:48:26.600Z",
+          "consoleLogs": [],
+          "stepIndex": 8
+        }
+      ],
+      "consoleLogs": [],
+      "startTime": "2026-12-27T04:48:19.361Z",
+      "endTime": "2026-12-27T04:48:26.001Z"
+    },
+    {
+      "id": "a30a6eba6312f6b87ea5-3e4694c554a08f71545e",
+      "title": "get started link",
+      "fullTitle": "example.spec.ts > get started link",
+      "file": "tests/example.spec.ts",
+      "describePath": [
+        "example.spec.ts"
+      ],
+      "location": "D:\\projects\\Playwright_OpenCart_AI\\tests\\example.spec.ts:10:1",
+      "duration": 3903,
+      "status": "passed",
+      "retry": 0,
+      "screenshots": [],
+      "steps": [
+        {
+          "title": "Before Hooks",
+          "category": "hook",
+          "duration": 105,
+          "status": "passed",
+          "error": "",
+          "stackTrace": "",
+          "startTime": "2026-12-27T04:48:26.625Z",
+          "consoleLogs": [],
+          "stepIndex": 1
+        },
+        {
+          "title": "Create context",
+          "category": "pw:api",
+          "duration": 11,
+          "status": "passed",
+          "error": "",
+          "stackTrace": "",
+          "startTime": "2026-12-27T04:48:26.627Z",
+          "consoleLogs": [],
+          "stepIndex": 2
+        },
+        {
+          "title": "Create page",
+          "category": "pw:api",
+          "duration": 90,
+          "status": "passed",
+          "error": "",
+          "stackTrace": "",
+          "startTime": "2026-12-27T04:48:26.640Z",
+          "consoleLogs": [],
+          "stepIndex": 3
+        },
+        {
+          "title": "Navigate",
+          "category": "pw:api",
+          "duration": 3073,
+          "status": "passed",
+          "error": "",
+          "stackTrace": "",
+          "startTime": "2026-12-27T04:48:26.731Z",
+          "consoleLogs": [],
+          "stepIndex": 4
+        },
+        {
+          "title": "Click",
+          "category": "pw:api",
+          "duration": 222,
+          "status": "passed",
+          "error": "",
+          "stackTrace": "",
+          "startTime": "2026-12-27T04:48:29.809Z",
+          "consoleLogs": [],
+          "stepIndex": 5
+        },
+        {
+          "title": "Expect \"toBeVisible\"",
+          "category": "expect",
+          "duration": 482,
+          "status": "passed",
+          "error": "",
+          "stackTrace": "",
+          "startTime": "2026-12-27T04:48:30.033Z",
+          "consoleLogs": [],
+          "stepIndex": 6
+        },
+        {
+          "title": "After Hooks",
+          "category": "hook",
+          "duration": 16,
+          "status": "passed",
+          "error": "",
+          "stackTrace": "",
+          "startTime": "2026-12-27T04:48:30.516Z",
+          "consoleLogs": [],
+          "stepIndex": 7
+        },
+        {
+          "title": "Close context",
+          "category": "pw:api",
+          "duration": 7,
+          "status": "passed",
+          "error": "",
+          "stackTrace": "",
+          "startTime": "2026-12-27T04:48:30.523Z",
+          "consoleLogs": [],
+          "stepIndex": 8
+        }
+      ],
+      "consoleLogs": [],
+      "startTime": "2026-12-27T04:48:26.628Z",
+      "endTime": "2026-12-27T04:48:30.526Z"
+    }
+  ],
+  "suiteStats": {
+    "total": 2,
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "flaky": 0
+  },
+  "chartData": {
+    "status": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "timedOut": 0,
+      "broken": 0,
+      "unknown": 0
+    },
+    "passRate": 100,
+    "severity": {
+      "blocker": {
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "broken": 0
+      },
+      "critical": {
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "broken": 0
+      },
+      "normal": {
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0,
+        "broken": 0
+      },
+      "minor": {
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "broken": 0
+      },
+      "trivial": {
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "broken": 0
+      }
+    },
+    "durationBuckets": [
+      {
+        "label": "< 1s",
+        "count": 0
+      },
+      {
+        "label": "1-3s",
+        "count": 0
+      },
+      {
+        "label": "3-10s",
+        "count": 2
+      },
+      {
+        "label": "> 10s",
+        "count": 0
+      }
+    ],
+    "durationTrend": [
+      {
+        "order": 1,
+        "duration": 6.641,
+        "title": "has title"
+      },
+      {
+        "order": 2,
+        "duration": 3.903,
+        "title": "get started link"
+      }
+    ]
+  }
+}
