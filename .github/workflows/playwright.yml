@@ -58,7 +58,17 @@ jobs:
         run: npx playwright install --with-deps
 
       - name: ⚙️ Create .env File
-        run: Copy-Item .env.example .env
+        shell: pwsh
+        run: |
+          $template = @(".env.example", ".env_example") |
+            Where-Object { Test-Path $_ } |
+            Select-Object -First 1
+
+          if (-not $template) {
+            throw "No environment template found (.env.example or .env_example)."
+          }
+
+          Copy-Item $template .env -Force
 
       - name: 🧪 Run Playwright Tests
         run: |
