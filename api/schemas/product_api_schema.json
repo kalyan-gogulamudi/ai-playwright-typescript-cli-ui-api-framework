@@ -1,36 +1,47 @@
 {
-  "$schema": "http://json-schema.org/draft-07/schema#",
-  "title": "Fake Store Product API Schema",
-  "oneOf": [
-    { "$ref": "#/definitions/product" },
-    {
-      "type": "array",
-      "items": { "$ref": "#/definitions/product" }
-    }
-  ],
-  "definitions": {
-    "rating": {
-      "type": "object",
-      "required": ["rate", "count"],
-      "properties": {
-        "rate": { "type": "number", "minimum": 0 },
-        "count": { "type": "integer", "minimum": 0 }
-      },
-      "additionalProperties": false
+    "type": "object",
+    "properties": {
+        "id": {
+            "type": "integer"
+        },
+        "title": {
+            "type": "string"
+        },
+        "price": {
+            "type": "number"
+        },
+        "description": {
+            "type": "string"
+        },
+        "category": {
+            "type": "string"
+        },
+        "image": {
+            "type": "string"
+        },
+        "rating": {
+            "type": "object",
+            "properties": {
+                "rate": {
+                    "type": "number"
+                },
+                "count": {
+                    "type": "integer"
+                }
+            },
+            "required": [
+                "rate",
+                "count"
+            ]
+        }
     },
-    "product": {
-      "type": "object",
-      "required": ["id", "title", "price", "description", "category", "image", "rating"],
-      "properties": {
-        "id": { "type": "integer", "minimum": 1 },
-        "title": { "type": "string", "minLength": 1 },
-        "price": { "type": "number", "minimum": 0 },
-        "description": { "type": "string" },
-        "category": { "type": "string", "minLength": 1 },
-        "image": { "type": "string", "format": "uri" },
-        "rating": { "$ref": "#/definitions/rating" }
-      },
-      "additionalProperties": false
-    }
-  }
+    "required": [
+        "id",
+        "title",
+        "price",
+        "description",
+        "category",
+        "image",
+        "rating"
+    ]
 }
