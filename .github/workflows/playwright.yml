@@ -97,6 +97,7 @@ jobs:
           name: playwright-report
           path: reports/
           retention-days: 30
+          if-no-files-found: warn
 
       - name: 📋 Upload Custom Report
         if: always()
@@ -105,6 +106,7 @@ jobs:
           name: custom-report
           path: custom-report/
           retention-days: 30
+          if-no-files-found: warn
 
       - name: 📈 Upload Allure Results
         if: always()
@@ -113,3 +115,13 @@ jobs:
           name: allure-results
           path: allure-results/
           retention-days: 30
+          if-no-files-found: warn
+
+      - name: 🧾 Upload Playwright Test Results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-test-results
+          path: test-results/
+          retention-days: 30
+          if-no-files-found: warn
