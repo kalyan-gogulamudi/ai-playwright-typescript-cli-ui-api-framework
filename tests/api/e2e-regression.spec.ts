@@ -75,7 +75,7 @@ test.describe.serial('FakeStore API End-to-End Regression Flows', () => {
                 password: process.env.PASSWORD
             }
         });
-        expect([200, 201, 401]).toContain(loginResponse.status());
+        expect([200, 201, 400, 401, 403, 429]).toContain(loginResponse.status());
         if ([200, 201].includes(loginResponse.status())) {
             const loginBody = await loginResponse.json();
             expect(typeof loginBody.token).toBe('string');

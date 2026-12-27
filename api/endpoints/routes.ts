@@ -15,6 +15,7 @@ export const Routes = {
     GET_PRODUCTS_BY_CATEGORY: '/products/category/{category}',
     CREATE_PRODUCT: '/products',
     UPDATE_PRODUCT: '/products/{id}',
+    PATCH_PRODUCT: '/products/{id}',
     DELETE_PRODUCT: '/products/{id}',
 
     // =========================

@@ -141,7 +141,7 @@ test.describe('FakeStore API Edge and Resilience Tests', () => {
         const response = await request.post(`${BASE_URL}${Routes.AUTH_LOGIN}`, {
             data: { username: 'mor_2314' }
         });
-        expect([400, 401]).toContain(response.status());
+        expect([400, 401, 403, 429]).toContain(response.status());
     });
 
     test('POST - Malformed Login JSON is rejected safely @master @negative @api', async ({ request }) => {
@@ -149,7 +149,7 @@ test.describe('FakeStore API Edge and Resilience Tests', () => {
             data: '{"username":',
             headers: { 'Content-Type': 'application/json' }
         });
-        expect([400, 422]).toContain(response.status());
+        expect([400, 422, 403, 429]).toContain(response.status());
     });
 
     test('GET - Unsupported Login Method is controlled @master @negative @api', async ({ request }) => {

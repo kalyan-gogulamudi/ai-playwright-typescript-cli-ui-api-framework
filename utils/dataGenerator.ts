@@ -24,7 +24,7 @@ export class RandomDataUtil {
     }
 
     static getUsername(): string {
-        return faker.internet.userName();
+        return faker.internet.username();
     }
 
     static getPassword(length: number = 10): string {
