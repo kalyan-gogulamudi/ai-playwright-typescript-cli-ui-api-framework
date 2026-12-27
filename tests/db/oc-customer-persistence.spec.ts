@@ -1,14 +1,16 @@
 import dotenv from 'dotenv';
 import { test, expect } from '@playwright/test';
 import { executeQuery } from '../../utils/dbClient';
+import { loadTestCustomer } from '../../utils/testCustomerState';
 
 dotenv.config();
 
 test.describe('OpenCart oc_customer Persistence Tests @db', () => {
     test('oc_customer row matches the registered customer @master @e2e @db', async () => {
-        const email = process.env.TEST_CUSTOMER_EMAIL;
-        const firstName = process.env.TEST_CUSTOMER_FIRST_NAME;
-        const lastName = process.env.TEST_CUSTOMER_LAST_NAME;
+        const customer = loadTestCustomer();
+        const email = customer?.email;
+        const firstName = customer?.firstName;
+        const lastName = customer?.lastName;
 
         expect(email, 'TEST_CUSTOMER_EMAIL must contain the dynamically registered customer email').toBeTruthy();
         expect(firstName, 'TEST_CUSTOMER_FIRST_NAME must contain the dynamically registered first name').toBeTruthy();
@@ -50,7 +52,7 @@ test.describe('OpenCart oc_customer Persistence Tests @db', () => {
     });
 
     test('email lookup in oc_customer is unique for the registered customer @master @regression @db', async () => {
-        const email = process.env.TEST_CUSTOMER_EMAIL;
+        const email = loadTestCustomer()?.email;
         expect(email, 'TEST_CUSTOMER_EMAIL must contain the dynamically registered customer email').toBeTruthy();
 
         const rows = await executeQuery(

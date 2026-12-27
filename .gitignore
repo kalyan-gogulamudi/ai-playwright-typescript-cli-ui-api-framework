@@ -9,4 +9,5 @@ node_modules/
 
 # Environment and generated reports
 .env
+.test-customer.json
 /reports/

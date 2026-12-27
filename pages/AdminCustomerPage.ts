@@ -23,7 +23,27 @@ export class AdminCustomerPage {
     }
 
     async goto(url: string): Promise<void> {
-        await this.page.goto(url);
+        const candidates = [url];
+        try {
+            const configured = new URL(url);
+            candidates.push(
+                new URL('/opencart/upload/admin/index.php', configured.origin).toString(),
+                new URL('/upload/admin/index.php', configured.origin).toString(),
+                new URL('/admin/index.php', configured.origin).toString(),
+            );
+        } catch {
+            // The configured URL itself is already the only candidate.
+        }
+
+        const uniqueCandidates = [...new Set(candidates)];
+        for (const candidate of uniqueCandidates) {
+            await this.page.goto(candidate, { waitUntil: 'domcontentloaded', timeout: 30_000 });
+            if (await this.usernameInput.isVisible().catch(() => false)) {
+                return;
+            }
+        }
+
+        throw new Error(`OpenCart admin login form was not found. Tried: ${uniqueCandidates.join(', ')}`);
     }
 
     async login(username: string, password: string): Promise<void> {

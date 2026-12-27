@@ -2,6 +2,7 @@ import dotenv from 'dotenv';
 import { test, expect } from '../../fixtures/pageFixtures';
 import { RandomDataUtil } from '../../utils/dataGenerator';
 import { executeQuery } from '../../utils/dbClient';
+import { saveTestCustomer } from '../../utils/testCustomerState';
 
 dotenv.config();
 
@@ -40,6 +41,7 @@ test('Registered customer is consistent across storefront, admin, and MySQL @mas
             await accountPage.isAccountCreatedPageExists(),
             `Registration confirmation was not shown for ${customer.email}`,
         ).toBeTruthy();
+        saveTestCustomer(customer);
     });
 
     await test.step('2) Verify the customer in the OpenCart admin portal', async () => {

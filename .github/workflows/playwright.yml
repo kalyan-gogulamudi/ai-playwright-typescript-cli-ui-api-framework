@@ -78,7 +78,15 @@ jobs:
           $tag = $suite -replace 'test:', ''
           $browserFlag = "--project=$browser"
           $modeFlag = if ($mode -eq 'headed') { '--headed' } else { '' }
-          npx playwright test --grep "@$tag" $browserFlag $modeFlag --output=test-results
+
+          if ($suite -eq 'test:e2e' -or $suite -eq 'test:master') {
+            npx playwright test tests/web/opencart-ui-admin-mysql-customer.spec.ts $browserFlag $modeFlag --output=test-results
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+            npx playwright test --grep "@$tag" --grep-invert "Registered customer is consistent" $browserFlag $modeFlag --output=test-results
+          } else {
+            npx playwright test --grep "@$tag" $browserFlag $modeFlag --output=test-results
+          }
         env:
           CI: "1"
 
