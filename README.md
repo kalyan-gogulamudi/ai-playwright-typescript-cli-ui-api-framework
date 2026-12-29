@@ -12,7 +12,7 @@ The framework is intended for both local development and repeatable CI runs. It 
 | REST API | Playwright request fixture, FakeStoreAPI | Product, user, cart, authentication, CRUD, and response schema checks |
 | Database | mysql2 | Customer persistence and values after UI registration |
 | Reports | Playwright HTML, Allure, JUnit, custom dashboard | Test outcome, steps, errors, screenshots, videos, traces, charts |
-| Delivery | Docker Compose and optional CI configuration | Consistent suites in an isolated environment |
+| Delivery | GitHub Actions, Docker Compose, and Jenkins | Automated runs, isolated containers, and Windows CI agents |
 
 ## Main Capabilities
 
@@ -28,6 +28,8 @@ The framework is intended for both local development and repeatable CI runs. It 
 - Screenshots, videos, and traces are retained for failed cases where configured.
 - HTML, Allure, JUnit, and custom HTML reports are available.
 - Docker Compose can run selected suites without requiring the host to install all project dependencies.
+- GitHub Actions can run tests on push, pull request, or manual workflow dispatch.
+- Jenkins can run selected suites on Windows agents and publish reports with automatic email notifications.
 
 ## Framework Flow
 
@@ -94,6 +96,10 @@ sequenceDiagram
 ├── package.json         # Dependencies and test scripts
 ├── Dockerfile           # Container image
 ├── docker-compose.yml   # Container test runner
+├── Jenkinsfile          # Windows Jenkins pipeline
+├── .github/
+│   └── workflows/
+│       └── playwright.yml  # GitHub Actions workflow
 └── env_setup.bat        # Windows environment setup helper
 ```
 
@@ -166,6 +172,123 @@ cp .env.example .env
 ```
 
 Open `.env` and replace the example values with your application, API, database, and admin portal settings.
+
+## How to Configure AI Playwright CLI
+
+The repository uses `playwright-cli` as an AI-assisted browser exploration and automation tool. It can inspect live pages, create snapshots, identify elements, run browser actions, and provide Playwright TypeScript code for test generation.
+
+### 1. Install the Playwright CLI
+
+Run the following from any terminal:
+
+```bash
+npm install -g @playwright/cli@latest
+```
+
+This installs the global `playwright-cli` command.
+
+### 2. Install the CLI Runtime
+
+```bash
+playwright-cli install
+```
+
+This prepares the Playwright CLI runtime and browser dependencies required by the command.
+
+### 3. Install AI Agent Skills
+
+```bash
+playwright-cli install --skills
+```
+
+This installs the Playwright CLI skills that AI coding agents can use for browser automation instructions.
+
+The repository already contains a local `.claude/skills/playwright-cli/` skill folder. The global `--skills` installation adds or updates the CLI skills available to supported AI agents.
+
+### 4. Verify the Installation
+
+```bash
+playwright-cli --version
+```
+
+The command should print the installed Playwright CLI version. Also confirm that `playwright-cli` is available from the terminal used by your AI coding agent.
+
+### 5. Configure the Project Context
+
+The AI Playwright CLI workflow uses two inputs:
+
+| Input | File | Purpose |
+| --- | --- | --- |
+| Framework instructions | `playwright-mcp-context.md` | Defines how the Playwright + TypeScript framework should be structured and extended |
+| Test requirements | `prompt.md` or a file under `prompts/` | Defines what application behavior, test scenario, API, or database flow should be automated |
+
+Before asking an AI agent to generate or update tests:
+
+1. Open the repository root in your AI coding tool.
+2. Ask the agent to read `playwright-mcp-context.md`.
+3. Ask the agent to read the relevant requirement prompt, such as `prompt.md` or `prompts/opencart_web_test_prompts.md`.
+4. Instruct the agent to use `playwright-cli` for live browser inspection and locator verification.
+5. Instruct the agent to reuse existing Page Objects, fixtures, utilities, routes, schemas, test data, and configuration before creating new files.
+6. Ask the agent to run the narrowest relevant Playwright test after implementation.
+
+Example AI instruction:
+
+```text
+Read playwright-mcp-context.md and prompts/opencart_web_test_prompts.md.
+Use playwright-cli to inspect the live application and verify locators.
+Reuse existing framework components.
+Generate or update only the required Playwright + TypeScript tests.
+Run the narrowest relevant Playwright test after the changes.
+```
+
+### 6. Use the CLI for Live Browser Inspection
+
+Open a browser session:
+
+```bash
+playwright-cli open https://example.test/store/
+```
+
+Take an accessibility-style page snapshot:
+
+```bash
+playwright-cli snapshot
+```
+
+Navigate to another page:
+
+```bash
+playwright-cli goto https://example.test/store/index.php?route=account/login
+```
+
+Close the browser:
+
+```bash
+playwright-cli close
+```
+
+The CLI can also click, fill, select, press keys, run code, capture screenshots, inspect console messages, and manage named browser sessions. Use `playwright-cli --help` to see the available commands.
+
+### 7. Use a Named Session for OpenCart
+
+A named session keeps browser state separate from other CLI work:
+
+```bash
+playwright-cli -s=opencart open https://example.test/store/
+playwright-cli -s=opencart snapshot
+playwright-cli -s=opencart close
+```
+
+Replace the example URL with the `WEB_APP_URL` value from `.env`.
+
+### 8. Keep AI CLI Work Safe
+
+- Never place real passwords, API keys, database passwords, or tokens in prompt files.
+- Use `.env` for secrets and environment-specific values.
+- Review generated locators against the live application.
+- Do not accept guessed locators or invented application behavior.
+- Ask the AI agent to explain any missing information instead of hallucinating it.
+- Run generated tests with the Playwright runner before committing changes.
 
 ## Environment Values
 
@@ -468,36 +591,141 @@ Random data can be created through `RandomDataUtil`, including:
 
 ## Reports
 
-The runner can create several outputs:
+The runner creates reports through the reporters configured in `playwright.config.ts`. The current configuration enables console list output, Playwright HTML, the custom HTML reporter, and Allure Playwright results.
 
-| Output | Location |
-| --- | --- |
-| Playwright HTML | `reports/index.html` |
-| JUnit XML | `reports/results.xml` when enabled |
-| Allure results | `allure-results/` |
-| Allure site | `allure-report/` after generation |
-| Custom dashboard | `custom-report/index.html` |
-| Failure artifacts | `test-results/` |
+The JUnit reporter is present as a commented example in `playwright.config.ts`. Therefore, `reports/results.xml` is not generated by the current configuration unless the JUnit reporter is enabled.
 
-The custom reporter can produce a branded dashboard containing:
+### Report Outputs
 
-- Passed, failed, skipped, and total test counts
+| Output | Location | Details |
+| --- | --- | --- |
+| Console list | Terminal | Test titles, status, duration, errors, and retry information |
+| Playwright HTML | `reports/index.html` | Interactive results, errors, retries, attachments, and artifact links |
+| Custom dashboard | `custom-report/index.html` | Redirects to the latest timestamped custom report |
+| Custom report history | `custom-report/report_YYYYMMDD_HHMMSS.html` | Timestamped report for each run |
+| Custom history page | `custom-report/history.html` | Links to previous timestamped reports |
+| Allure results | `allure-results/` | Raw Allure-compatible result files |
+| Allure site | `allure-report/` | Generated site after running Allure generate |
+| Playwright artifacts | `test-results/` | Failure screenshots, videos, traces, and other Playwright output |
+| JUnit XML | `reports/results.xml` | Created only when the commented JUnit reporter is enabled |
+
+The custom reporter writes the current run to a timestamped file such as `custom-report/report_20261229_141500.html`. It also writes `custom-report/index.html` as a redirect to the latest report and maintains `custom-report/history.html`.
+
+The custom report can contain:
+
+- Passed, failed, skipped, timed-out, and total test counts
+- Test file and describe-path grouping
 - Step-by-step execution details
-- Console output for each test step
+- Console output captured for test steps
+- Failure errors and stack traces
 - Failure screenshots
-- Video and trace links
+- Video links
+- Trace links
 - Timeline and chart visualizations
+- Links to previous runs
 
-Generate and open an Allure site:
+### Local Report Generation
+
+Run tests normally:
+
+```bash
+npx playwright test
+```
+
+Open the Playwright HTML report:
+
+```bash
+start reports/index.html
+```
+
+Open the latest custom report:
+
+```bash
+start custom-report/index.html
+```
+
+Generate and open Allure:
 
 ```bash
 npx allure generate allure-results --clean -o allure-report
 npx allure open allure-report
 ```
 
-The custom reporter can include pass/fail/skip totals, step details, console output, failure screenshots, video links, trace links, and visual summaries.
+To enable JUnit XML, uncomment the JUnit reporter in `playwright.config.ts`:
 
-## Docker
+```typescript
+['junit', { outputFile: 'reports/results.xml' }]
+```
+
+Then run tests again. Jenkins and other CI systems can consume `reports/results.xml`.
+
+### Reports by Execution Platform
+
+| Platform | Report behavior |
+| --- | --- |
+| Local run | Playwright HTML, custom HTML, Allure results, console output, and failure artifacts are written to the repository paths above |
+| GitHub Actions | Every run, including failed runs, uploads `reports/`, `custom-report/`, `allure-results/`, and `test-results/` as separate artifacts with 30-day retention |
+| Docker Compose | Report and artifact directories are bind-mounted to the host, so files remain in the repository paths after the container exits |
+| Jenkins | `post { always }` archives `reports/**`, `custom-report/**`, and `allure-results/**`; publishes JUnit from `reports/results.xml` with empty results allowed; runs the Allure publisher against `allure-results`; and publishes Playwright HTML and custom HTML reports |
+
+GitHub Actions artifact names:
+
+- `playwright-report` → `reports/`
+- `custom-report` → `custom-report/`
+- `allure-results` → `allure-results/`
+- `playwright-test-results` → `test-results/`
+
+Jenkins report names:
+
+- `Playwright HTML Report` → `reports/index.html`
+- `Custom Test Report` → `custom-report/*.html`
+- Allure publisher → `allure-results`
+- JUnit publisher → `reports/results.xml` when the JUnit reporter is enabled
+
+The Jenkins pipeline uses `allowEmptyResults: true` for JUnit. Because JUnit is disabled in the current Playwright configuration, Jenkins may publish an empty JUnit result until the JUnit reporter is enabled.
+
+## CI and Container Execution
+
+The project can run tests through three execution paths:
+
+| Platform | Trigger or command | Browser / suite selection | Outputs |
+| --- | --- | --- | --- |
+| GitHub Actions | Push to `master`, pull request to `master`, or manual dispatch | Manual dispatch chooses suite, browser, and mode; push/PR defaults to `test:e2e`, Chromium, headless | HTML report, custom report, Allure results, and Playwright test results uploaded as artifacts |
+| Docker Compose | `docker compose run --rm playwright-tests <suite>` | Suite argument and extra Playwright arguments | Reports and artifacts mounted to the host |
+| Jenkins | Jenkins build with the pipeline parameters | Test suite, browser, and headless/headed mode | Archived reports, JUnit, Allure, published HTML reports, and automatic email notification |
+
+### GitHub Actions
+
+The workflow at `.github/workflows/playwright.yml` runs on a Windows GitHub-hosted runner.
+
+- Pushes to `master` start the workflow.
+- Pull requests targeting `master` start the workflow.
+- Manual dispatch allows selection of:
+  - `test:master`
+  - `test:sanity`
+  - `test:regression`
+  - `test:e2e`
+  - `test:api`
+  - `test:web`
+  - `test:datadriven`
+  - Chromium, Firefox, or WebKit
+  - Headless or headed mode
+- Push and pull-request runs use `test:e2e`, Chromium, and headless mode by default.
+- The workflow installs Node.js, dependencies, and Playwright browser binaries.
+- It creates `.env` from `.env.example` or `.env_example`.
+- For `test:e2e` and `test:master`, it first runs the database/admin/customer E2E specification, then runs the remaining selected tag tests while excluding that specification.
+- The workflow uploads reports and test results with `actions/upload-artifact@v4`, even when tests fail.
+
+To start a manual GitHub Actions run:
+
+1. Open the repository on GitHub.
+2. Select **Actions**.
+3. Select **Playwright Tests**.
+4. Choose **Run workflow**.
+5. Select the suite, browser, and mode.
+6. Start the workflow.
+
+### Docker
 
 The repository contains a Dockerfile and Docker Compose configuration. A container run can provide a consistent browser and Node environment.
 
@@ -531,9 +759,35 @@ Pass extra Playwright arguments after the suite:
 docker compose run --rm playwright-tests web --headed --workers 2
 ```
 
-The current repository does not contain a Jenkinsfile. Jenkins integration may be added separately, so do not assume a pipeline is available until one is present.
+Docker Compose uses the `Dockerfile` and `docker-entrypoint.sh`:
 
-If Jenkins is introduced later, a pipeline can use parameters for test suite, browser, and execution mode. A typical pipeline would checkout the repository, install packages, install browser binaries, run the selected suite, archive HTML and JUnit files, generate Allure output, publish reports, and send a build notification.
+- `all` runs all tests.
+- `sanity`, `regression`, `web`, `api`, `master`, `e2e`, and `datadriven` map to the matching npm script.
+- Extra arguments after the suite are forwarded to Playwright.
+- CI mode is enabled inside the container.
+- The host MySQL address is mapped through `host.docker.internal`.
+- Reports and artifacts are mounted back to the host.
+
+### Jenkins
+
+The repository includes a Windows declarative pipeline in `Jenkinsfile`.
+
+- The pipeline runs on any available Jenkins agent, but its commands use Windows PowerShell.
+- It checks out the repository.
+- It installs dependencies with `npm ci`.
+- It installs Playwright browsers and system dependencies.
+- It copies `.env.example` to `.env` when `.env` is missing.
+- The build parameters select:
+  - Test suite
+  - Browser: Chromium, Firefox, or WebKit
+  - Mode: headless or headed
+- In `post { always }`, it archives reports and artifacts, publishes JUnit results, generates Allure results, and publishes HTML reports.
+- It sends an automatic email notification for every build result.
+- Email Extension is attempted first; the built-in `mail` step is used as a fallback.
+- SMTP/plugin failures are written to the Jenkins console and build description.
+- The recipient and sender addresses are automatic environment values in the pipeline, so they do not need to be entered when a build is triggered.
+
+Jenkins SMTP must be configured with a valid sender account. Gmail may require an app password when 2-factor authentication is enabled.
 
 ## Coding Practices
 
