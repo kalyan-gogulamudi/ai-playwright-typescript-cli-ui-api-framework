@@ -1,4 +1,4 @@
-# Playwright OpenCart AI Automation
+# Playwright + TypeScript Automation Framework using AI Playwright CLI
 
 This repository contains a TypeScript automation toolkit for checking an OpenCart e-commerce application with Playwright. It brings browser journeys, REST calls, database checks, reusable page objects, test data, reports, and container execution into one workflow.
 
@@ -28,6 +28,45 @@ The framework is intended for both local development and repeatable CI runs. It 
 - Screenshots, videos, and traces are retained for failed cases where configured.
 - HTML, Allure, JUnit, and custom HTML reports are available.
 - Docker Compose can run selected suites without requiring the host to install all project dependencies.
+
+## Framework Flow
+
+```mermaid
+flowchart LR
+    A[Playwright runner] --> B[Configuration and environment]
+    B --> C[Test selection by tag]
+    C --> D[Browser, API, or database test]
+    D --> E[Fixtures and page objects]
+    E --> F[Application or database]
+    F --> G[Assertions and artifacts]
+    G --> H[HTML, Allure, JUnit, and custom reports]
+```
+
+The runner reads `playwright.config.ts`, applies the configured tag filter, creates a test context, initializes fixtures, and sends browser or request actions to the target application. A failed test can capture a screenshot, retain a video, and save a trace. The reporter layer then writes the selected outputs.
+
+### Execution Sequence
+
+```mermaid
+sequenceDiagram
+    participant User
+    participant Runner
+    participant Fixture
+    participant PageObject
+    participant Application
+    participant Reporter
+
+    User->>Runner: Start Playwright test
+    Runner->>Runner: Load config and environment
+    Runner->>Runner: Filter tests by tag
+    Runner->>Fixture: Create test context
+    Fixture->>PageObject: Initialize page objects
+    PageObject->>Application: Navigate and interact
+    Application-->>PageObject: Render or respond
+    PageObject-->>Fixture: Return page state
+    Fixture-->>Runner: Assertions pass or fail
+    Runner->>Reporter: Write reports and artifacts
+    Reporter-->>User: Summary and report links
+```
 
 ## Repository Layout
 
@@ -296,6 +335,23 @@ Typical page object methods include:
 - Check whether a page or record is visible
 - Log out or continue to another page
 
+The repository page objects include:
+
+| Page object | Responsibility |
+| --- | --- |
+| `HomePage` | Open the application, search, and reach account actions |
+| `LoginPage` | Submit credentials and read login warnings |
+| `RegisterPage` | Complete customer registration |
+| `MyAccountPage` | Confirm authentication and reach logout |
+| `SuccessPage` | Confirm successful registration |
+| `LogoutPage` | Confirm logout and continue |
+| `SearchResultsPage` | Confirm product search results |
+| `ProductPage` | Read product details and add items to the basket |
+| `CartPage` | Confirm basket contents and totals |
+| `AdminLoginPage` | Sign in to the admin portal |
+| `AdminCustomersPage` | Search for and open customer records |
+| `AdminCustomerEditPage` | Read customer values in the admin edit view |
+
 Custom fixtures in `fixtures/pageFixtures.ts` initialize these objects and pass them into tests. This keeps setup consistent and avoids manually constructing page objects inside specifications.
 
 Example:
@@ -337,6 +393,17 @@ Common coverage includes:
 - Execute complete CRUD workflows
 
 The schema files under `api/schemas/` are used by AJV-based validation checks.
+
+### API Specification Coverage
+
+| Specification area | Typical endpoints |
+| --- | --- |
+| Products | Fetch all, fetch by ID, create, update, delete |
+| Users | Fetch all, fetch by ID, create, update, delete |
+| Carts | Fetch all, fetch by ID, create, update, delete |
+| Authentication | Submit login credentials |
+| Schema validation | Validate product, user, and cart response structures |
+| CRUD workflows | Run complete create/read/update/delete sequences |
 
 Example:
 
@@ -412,6 +479,15 @@ The runner can create several outputs:
 | Custom dashboard | `custom-report/index.html` |
 | Failure artifacts | `test-results/` |
 
+The custom reporter can produce a branded dashboard containing:
+
+- Passed, failed, skipped, and total test counts
+- Step-by-step execution details
+- Console output for each test step
+- Failure screenshots
+- Video and trace links
+- Timeline and chart visualizations
+
 Generate and open an Allure site:
 
 ```bash
@@ -457,6 +533,8 @@ docker compose run --rm playwright-tests web --headed --workers 2
 
 The current repository does not contain a Jenkinsfile. Jenkins integration may be added separately, so do not assume a pipeline is available until one is present.
 
+If Jenkins is introduced later, a pipeline can use parameters for test suite, browser, and execution mode. A typical pipeline would checkout the repository, install packages, install browser binaries, run the selected suite, archive HTML and JUnit files, generate Allure output, publish reports, and send a build notification.
+
 ## Coding Practices
 
 - Keep page selectors inside page object classes.
@@ -499,6 +577,14 @@ Verify the host, port, database name, account, password, and that MySQL accepts 
 ### Report Not Created
 
 Confirm the reporter is enabled in `playwright.config.ts` and inspect the runner output for reporter errors.
+
+### Test Is Slow or Times Out
+
+Check the global timeout, page-specific waits, network availability, application response time, and whether the test is waiting on a selector that never appears.
+
+### Parallel Test Has Shared-State Problems
+
+Use unique test data, isolate database records, and avoid shared account or cart state between concurrently running specifications.
 
 
 ## Author

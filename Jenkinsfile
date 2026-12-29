@@ -40,6 +40,8 @@ pipeline {
   environment {
     NODE_ENV = 'test'
     CI = '1'
+    EMAIL_RECIPIENT = 'kalyanindu024@gmail.com'
+    EMAIL_SENDER = 'kalyan024@gmail.com'
   }
   stages {
     stage('🔄 Checkout') {
@@ -72,6 +74,51 @@ pipeline {
   }
   post {
     always {
+      script {
+        def emailSubject = "Jenkins Build: ${env.JOB_NAME} #${env.BUILD_NUMBER} - ${currentBuild.currentResult}"
+        def emailBody = """
+            <h2>Playwright Test Execution Report</h2>
+            <p><b>Job:</b> ${env.JOB_NAME}</p>
+            <p><b>Build:</b> #${env.BUILD_NUMBER}</p>
+            <p><b>Status:</b> ${currentBuild.currentResult}</p>
+            <p><b>Test Suite:</b> ${params.TEST_SUITE}</p>
+            <p><b>Browser:</b> ${params.BROWSER}</p>
+            <p>
+              <a href="${env.BUILD_URL}">Open Jenkins Build</a> |
+              <a href="${env.BUILD_URL}Playwright_20HTML_20Report">Open Playwright HTML Report</a> |
+              <a href="${env.BUILD_URL}Custom_20Test_20Report">Open Custom Report</a>
+            </p>
+        """
+
+        try {
+          emailext(
+            subject: emailSubject,
+            body: emailBody,
+            to: env.EMAIL_RECIPIENT,
+            from: env.EMAIL_SENDER,
+            replyTo: env.EMAIL_RECIPIENT,
+            mimeType: 'text/html',
+            attachLog: true
+          )
+          echo "Email notification sent with Email Extension."
+        } catch (Exception emailExtError) {
+          echo "Email Extension failed: ${emailExtError.getMessage()}"
+          try {
+            mail(
+              to: env.EMAIL_RECIPIENT,
+              from: env.EMAIL_SENDER,
+              replyTo: env.EMAIL_RECIPIENT,
+              subject: emailSubject,
+              body: emailBody,
+              mimeType: 'text/html'
+            )
+            echo "Email notification sent with the built-in mail step."
+          } catch (Exception mailError) {
+            echo "Built-in mail fallback failed: ${mailError.getMessage()}"
+            currentBuild.description = "Email notification failed: ${mailError.getMessage()}"
+          }
+        }
+      }
       archiveArtifacts artifacts: 'reports/**,custom-report/**,allure-results/**', allowEmptyArchive: true
       junit testResults: 'reports/results.xml', allowEmptyResults: true
       allure includeProperties: false, results: [[path: 'allure-results']]
@@ -91,26 +138,6 @@ pipeline {
         reportFiles: '*.html',
         reportName: 'Custom Test Report'
       ])
-      emailext(
-        subject: "Jenkins Build: ${env.JOB_NAME} #${env.BUILD_NUMBER} - ${currentBuild.currentResult}",
-        body: """
-            <h2>Playwright Test Execution Report</h2>
-            <p><b>Job:</b> ${env.JOB_NAME}</p>
-            <p><b>Build:</b> #${env.BUILD_NUMBER}</p>
-            <p><b>Status:</b> ${currentBuild.currentResult}</p>
-            <p><b>Test Suite:</b> ${params.TEST_SUITE}</p>
-            <p><b>Browser:</b> ${params.BROWSER}</p>
-            <p>
-              <a href="${env.BUILD_URL}">Open Jenkins Build</a> |
-              <a href="${env.BUILD_URL}Playwright_20HTML_20Report">Open Playwright HTML Report</a> |
-              <a href="${env.BUILD_URL}Custom_20Test_20Report">Open Custom Report</a>
-            </p>
-        """,
-        to: "kalyanindu024@gmail.com", //Replace with the recipient's email address
-        from: "kalyan024@gmail.com", //Replace with the sender's email address
-        replyTo: "kalyanindu024@gmail.com",  //Replace with the recipient's email address
-        mimeType: "text/html" //Defines the format of the email body. text/html allows HTML formatting (tables, colors, bold text, links, etc.).
-      )
     }
     success {
       script {
