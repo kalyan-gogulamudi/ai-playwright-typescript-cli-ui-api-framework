@@ -500,9 +500,6 @@ Verify the host, port, database name, account, password, and that MySQL accepts 
 
 Confirm the reporter is enabled in `playwright.config.ts` and inspect the runner output for reporter errors.
 
-## License
-
-The package manifest declares the ISC License.
 
 ## Author
 
