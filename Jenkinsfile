@@ -90,6 +90,9 @@ pipeline {
             </p>
         """
 
+        def emailExtErrorMessage = null
+        def mailErrorMessage = null
+
         try {
           emailext(
             subject: emailSubject,
@@ -100,23 +103,36 @@ pipeline {
             mimeType: 'text/html',
             attachLog: true
           )
-          echo "Email notification sent with Email Extension."
+          echo "Email Extension send attempt completed without exception."
         } catch (Exception emailExtError) {
-          echo "Email Extension failed: ${emailExtError.getMessage()}"
-          try {
-            mail(
-              to: env.EMAIL_RECIPIENT,
-              from: env.EMAIL_SENDER,
-              replyTo: env.EMAIL_RECIPIENT,
-              subject: emailSubject,
-              body: emailBody,
-              mimeType: 'text/html'
-            )
-            echo "Email notification sent with the built-in mail step."
-          } catch (Exception mailError) {
-            echo "Built-in mail fallback failed: ${mailError.getMessage()}"
-            currentBuild.description = "Email notification failed: ${mailError.getMessage()}"
+          emailExtErrorMessage = emailExtError.getMessage()
+          echo "Email Extension send failed with exception: ${emailExtErrorMessage}"
+        }
+
+        try {
+          mail(
+            to: env.EMAIL_RECIPIENT,
+            from: env.EMAIL_SENDER,
+            replyTo: env.EMAIL_RECIPIENT,
+            subject: emailSubject,
+            body: emailBody,
+            mimeType: 'text/html'
+          )
+          echo "Built-in mail send attempt completed without exception."
+        } catch (Exception mailError) {
+          mailErrorMessage = mailError.getMessage()
+          echo "Built-in mail send failed with exception: ${mailErrorMessage}"
+        }
+
+        if (emailExtErrorMessage || mailErrorMessage) {
+          def emailStatus = []
+          if (emailExtErrorMessage) {
+            emailStatus << "Email Extension: ${emailExtErrorMessage}"
           }
+          if (mailErrorMessage) {
+            emailStatus << "Built-in mail: ${mailErrorMessage}"
+          }
+          currentBuild.description = "Email attempt failure - ${emailStatus.join(' | ')}"
         }
       }
       archiveArtifacts artifacts: 'reports/**,custom-report/**,allure-results/**', allowEmptyArchive: true

@@ -1,0 +1,480 @@
+Started by user admin
+Obtained Jenkinsfile from git https://github.com/kalyan-gogulamudi/ai-playwright-typescript-cli-ui-api-framework.git
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on Jenkins in C:\Users\kalyan\.jenkins\workspace\playwright_openCart_pipeline
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Declarative: Checkout SCM)
+[Pipeline] checkout
+The recommended git tool is: C:\Program Files\Git\bin\git.exe
+No credentials specified
+ > C:\Program Files\Git\bin\git.exe rev-parse --resolve-git-dir C:\Users\kalyan\.jenkins\workspace\playwright_openCart_pipeline\.git # timeout=10
+Fetching changes from the remote Git repository
+ > C:\Program Files\Git\bin\git.exe config remote.origin.url https://github.com/kalyan-gogulamudi/ai-playwright-typescript-cli-ui-api-framework.git # timeout=10
+Fetching upstream changes from https://github.com/kalyan-gogulamudi/ai-playwright-typescript-cli-ui-api-framework.git
+ > C:\Program Files\Git\bin\git.exe --version # timeout=10
+ > git --version # 'git version 2.56.1.windows.2'
+ > C:\Program Files\Git\bin\git.exe fetch --tags --force --progress -- https://github.com/kalyan-gogulamudi/ai-playwright-typescript-cli-ui-api-framework.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > C:\Program Files\Git\bin\git.exe rev-parse "refs/remotes/origin/master^{commit}" # timeout=10
+Checking out Revision 6bb6f1b6aba3b6d5996987eeaa64594e1560cc05 (refs/remotes/origin/master)
+ > C:\Program Files\Git\bin\git.exe config core.sparsecheckout # timeout=10
+ > C:\Program Files\Git\bin\git.exe checkout -f 6bb6f1b6aba3b6d5996987eeaa64594e1560cc05 # timeout=10
+Commit message: "update readme file"
+ > C:\Program Files\Git\bin\git.exe rev-list --no-walk 5b5f8cffe4aecba5fc7fee2a2c8fe5551feba2f4 # timeout=10
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] timestamps
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Declarative: Tool Install)
+[Pipeline] tool
+[Pipeline] envVarsForTool
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (🔄 Checkout)
+[Pipeline] tool
+[Pipeline] envVarsForTool
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] checkout
+[2026-12-29T09:25:41.776Z] The recommended git tool is: C:\Program Files\Git\bin\git.exe
+[2026-12-29T09:25:41.776Z] No credentials specified
+[2026-12-29T09:25:41.778Z]  > C:\Program Files\Git\bin\git.exe rev-parse --resolve-git-dir C:\Users\kalyan\.jenkins\workspace\playwright_openCart_pipeline\.git # timeout=10
+[2026-12-29T09:25:41.990Z] Fetching changes from the remote Git repository
+[2026-12-29T09:25:41.999Z]  > C:\Program Files\Git\bin\git.exe config remote.origin.url https://github.com/kalyan-gogulamudi/ai-playwright-typescript-cli-ui-api-framework.git # timeout=10
+[2026-12-29T09:25:42.199Z] Fetching upstream changes from https://github.com/kalyan-gogulamudi/ai-playwright-typescript-cli-ui-api-framework.git
+[2026-12-29T09:25:42.200Z]  > C:\Program Files\Git\bin\git.exe --version # timeout=10
+[2026-12-29T09:25:42.384Z]  > git --version # 'git version 2.56.1.windows.2'
+[2026-12-29T09:25:42.385Z]  > C:\Program Files\Git\bin\git.exe fetch --tags --force --progress -- https://github.com/kalyan-gogulamudi/ai-playwright-typescript-cli-ui-api-framework.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+[2026-12-29T09:25:43.793Z]  > C:\Program Files\Git\bin\git.exe rev-parse "refs/remotes/origin/master^{commit}" # timeout=10
+[2026-12-29T09:25:43.976Z] Checking out Revision 6bb6f1b6aba3b6d5996987eeaa64594e1560cc05 (refs/remotes/origin/master)
+[2026-12-29T09:25:43.977Z]  > C:\Program Files\Git\bin\git.exe config core.sparsecheckout # timeout=10
+[2026-12-29T09:25:44.157Z]  > C:\Program Files\Git\bin\git.exe checkout -f 6bb6f1b6aba3b6d5996987eeaa64594e1560cc05 # timeout=10
+[2026-12-29T09:25:44.407Z] Commit message: "update readme file"
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (📦 Install Dependencies)
+[Pipeline] tool
+[Pipeline] envVarsForTool
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] powershell
+[2026-12-29T09:26:03.256Z] 
+[2026-12-29T09:26:03.256Z] added 40 packages, and audited 41 packages in 10s
+[2026-12-29T09:26:03.256Z] 
+[2026-12-29T09:26:03.256Z] 7 packages are looking for funding
+[2026-12-29T09:26:03.256Z]   run `npm fund` for details
+[2026-12-29T09:26:03.256Z] 
+[2026-12-29T09:26:03.256Z] 1 high severity vulnerability
+[2026-12-29T09:26:03.256Z] 
+[2026-12-29T09:26:03.256Z] Some issues need review, and may require choosing
+[2026-12-29T09:26:03.256Z] a different dependency.
+[2026-12-29T09:26:03.256Z] 
+[2026-12-29T09:26:03.256Z] Run `npm audit` for details.
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (🤖 Install Playwright Browsers & Dependencies)
+[Pipeline] tool
+[Pipeline] envVarsForTool
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] powershell
+[2026-12-29T09:26:10.653Z] powershell.exe : npm notice run playwright_opencart_ai@1.0.0 npx
+[2026-12-29T09:26:10.653Z] At C:\Users\kalyan\.jenkins\workspace\playwright_openCart_pipeline@tmp\durable-43d4d507\powershellWrapper.ps1:3 char:1
+[2026-12-29T09:26:10.653Z] + & powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -Comm ...
+[2026-12-29T09:26:10.653Z] + ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[2026-12-29T09:26:10.654Z]     + CategoryInfo          : NotSpecified: (npm notice run ...rt_ai@1.0.0 npx:String) [], RemoteException
+[2026-12-29T09:26:10.654Z]     + FullyQualifiedErrorId : NativeCommandError
+[2026-12-29T09:26:10.654Z]  
+[2026-12-29T09:26:10.654Z] npm notice run ^"playwright^" install --with-deps
+[Pipeline] powershell
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (▶️ Run Playwright Tests)
+[Pipeline] tool
+[Pipeline] envVarsForTool
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] script
+[Pipeline] {
+[Pipeline] powershell
+[2026-12-29T09:26:22.909Z] powershell.exe : npm notice run playwright_opencart_ai@1.0.0 test:e2e
+[2026-12-29T09:26:22.909Z] At C:\Users\kalyan\.jenkins\workspace\playwright_openCart_pipeline@tmp\durable-2656d08e\powershellWrapper.ps1:3 char:1
+[2026-12-29T09:26:22.909Z] + & powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -Comm ...
+[2026-12-29T09:26:22.909Z] + ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[2026-12-29T09:26:22.909Z]     + CategoryInfo          : NotSpecified: (npm notice run ...@1.0.0 test:e2e:String) [], RemoteException
+[2026-12-29T09:26:22.909Z]     + FullyQualifiedErrorId : NativeCommandError
+[2026-12-29T09:26:22.909Z]  
+[2026-12-29T09:26:22.909Z] npm notice run playwright test --grep @e2e --project=chromium
+[2026-12-29T09:26:23.861Z] ◇ injected env (35) from .env // tip: ⌘ enable debugging { debug: true }
+[2026-12-29T09:26:24.439Z] ◇ injected env (0) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+[2026-12-29T09:26:24.439Z] ◇ injected env (0) from .env // tip: ⌘ suppress logs { quiet: true }
+[2026-12-29T09:26:24.439Z] ◇ injected env (0) from .env // tip: ⌘ enable debugging { debug: true }
+[2026-12-29T09:26:24.439Z] ◇ injected env (0) from .env // tip: ◈ encrypted .env [www.dotenvx.com]
+[2026-12-29T09:26:24.439Z] ◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+[2026-12-29T09:26:25.003Z] ◇ injected env (0) from .env // tip: ⌘ enable debugging { debug: true }
+[2026-12-29T09:26:25.004Z] ◇ injected env (0) from .env // tip: ⌘ enable debugging { debug: true }
+[2026-12-29T09:26:25.268Z] ◇ injected env (0) from .env // tip: ⌘ enable debugging { debug: true }
+[2026-12-29T09:26:25.268Z] ◇ injected env (0) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+[2026-12-29T09:26:25.268Z] ◇ injected env (0) from .env // tip: ⌘ suppress logs { quiet: true }
+[2026-12-29T09:26:25.535Z] 
+[2026-12-29T09:26:25.535Z] Running 2 tests using 1 worker
+[2026-12-29T09:26:25.535Z] 
+[2026-12-29T09:26:25.535Z] 
+[2026-12-29T09:26:25.535Z] ╔════════════════════════════════════════════════════════════════╗
+[2026-12-29T09:26:25.535Z] ║        🎭 PLAYWRIGHT AUTOMATION - OPENCART         ║
+[2026-12-29T09:26:25.535Z] ╠════════════════════════════════════════════════════════════════╣
+[2026-12-29T09:26:25.535Z] ║  📅 Started: 12/29/2026, 2:56:25 PM                         ║
+[2026-12-29T09:26:25.535Z] ║  📊 Total Tests: 2                                           ║
+[2026-12-29T09:26:25.535Z] ║  🌐 Environment: QA                                          ║
+[2026-12-29T09:26:25.535Z] ╚════════════════════════════════════════════════════════════════╝
+[2026-12-29T09:26:25.535Z] 
+[2026-12-29T09:26:25.535Z] 📡 Real-time report: custom-report/report_20261229_145625.html
+[2026-12-29T09:26:26.918Z] ◇ injected env (0) from .env // tip: ⌘ suppress logs { quiet: true }
+[2026-12-29T09:26:26.918Z] ◇ injected env (0) from .env // tip: ⌘ suppress logs { quiet: true }
+[2026-12-29T09:26:26.918Z] 
+[2026-12-29T09:26:26.918Z] ▶️  STARTING: oc_customer row matches the registered customer @master @e2e @db
+[2026-12-29T09:26:26.918Z]    📁 File: C:\Users\kalyan\.jenkins\workspace\playwright_openCart_pipeline\tests\db\oc-customer-persistence.spec.ts
+[2026-12-29T09:26:26.918Z]    📍 Suite: OpenCart oc_customer Persistence Tests @db
+[2026-12-29T09:26:26.918Z]    ─────────────────────────────────────────────────────
+[2026-12-29T09:26:26.918Z]   x  1 [chromium] › tests\db\oc-customer-persistence.spec.ts:9:5 › OpenCart oc_customer Persistence Tests @db › oc_customer row matches the registered customer @master @e2e @db (53ms)
+[2026-12-29T09:26:26.918Z]    ─────────────────────────────────────────────────────
+[2026-12-29T09:26:26.918Z]    ❌ RESULT: FAILED | Duration: 0s
+[2026-12-29T09:26:26.918Z]    ⚠️  Error: AggregateError: ...
+[2026-12-29T09:26:26.918Z] 
+[2026-12-29T09:26:26.918Z]    📊 Running Total: ✅ 0 | ❌ 1 | ⏭️ 0
+[2026-12-29T09:26:27.851Z] ◇ injected env (0) from .env // tip: ⌘ enable debugging { debug: true }
+[2026-12-29T09:26:27.851Z] ◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+[2026-12-29T09:26:27.851Z] 
+[2026-12-29T09:26:27.851Z] ▶️  STARTING: oc_customer row matches the registered customer @master @e2e @db
+[2026-12-29T09:26:27.851Z]    📁 File: C:\Users\kalyan\.jenkins\workspace\playwright_openCart_pipeline\tests\db\oc-customer-persistence.spec.ts
+[2026-12-29T09:26:27.851Z]    📍 Suite: OpenCart oc_customer Persistence Tests @db
+[2026-12-29T09:26:27.851Z]    ─────────────────────────────────────────────────────
+[2026-12-29T09:26:28.117Z]   x  2 [chromium] › tests\db\oc-customer-persistence.spec.ts:9:5 › OpenCart oc_customer Persistence Tests @db › oc_customer row matches the registered customer @master @e2e @db (retry #1) (51ms)
+[2026-12-29T09:26:28.117Z]    ─────────────────────────────────────────────────────
+[2026-12-29T09:26:28.117Z]    ❌ RESULT: FAILED | Duration: 0s
+[2026-12-29T09:26:28.117Z]    ⚠️  Error: AggregateError: ...
+[2026-12-29T09:26:28.117Z] 
+[2026-12-29T09:26:28.117Z]    📊 Running Total: ✅ 0 | ❌ 2 | ⏭️ 0
+[2026-12-29T09:26:29.071Z] ◇ injected env (0) from .env // tip: ◈ encrypted .env [www.dotenvx.com]
+[2026-12-29T09:26:29.071Z] ◇ injected env (0) from .env // tip: ⌘ override existing { override: true }
+[2026-12-29T09:26:29.071Z] 
+[2026-12-29T09:26:29.071Z] ▶️  STARTING: oc_customer row matches the registered customer @master @e2e @db
+[2026-12-29T09:26:29.071Z]    📁 File: C:\Users\kalyan\.jenkins\workspace\playwright_openCart_pipeline\tests\db\oc-customer-persistence.spec.ts
+[2026-12-29T09:26:29.071Z]    📍 Suite: OpenCart oc_customer Persistence Tests @db
+[2026-12-29T09:26:29.071Z]    ─────────────────────────────────────────────────────
+[2026-12-29T09:26:29.352Z]   x  3 [chromium] › tests\db\oc-customer-persistence.spec.ts:9:5 › OpenCart oc_customer Persistence Tests @db › oc_customer row matches the registered customer @master @e2e @db (retry #2) (39ms)
+[2026-12-29T09:26:29.352Z]    ─────────────────────────────────────────────────────
+[2026-12-29T09:26:29.352Z]    ❌ RESULT: FAILED | Duration: 0s
+[2026-12-29T09:26:29.352Z]    ⚠️  Error: AggregateError: ...
+[2026-12-29T09:26:29.352Z] 
+[2026-12-29T09:26:29.352Z]    📊 Running Total: ✅ 0 | ❌ 3 | ⏭️ 0
+[2026-12-29T09:26:31.261Z] ◇ injected env (0) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+[2026-12-29T09:26:31.261Z] ◇ injected env (0) from .env // tip: ⌘ override existing { override: true }
+[2026-12-29T09:26:31.261Z] 
+[2026-12-29T09:26:31.261Z] ▶️  STARTING: Registered customer is consistent across storefront, admin, and MySQL @master @e2e @web @db
+[2026-12-29T09:26:31.261Z]    📁 File: C:\Users\kalyan\.jenkins\workspace\playwright_openCart_pipeline\tests\web\opencart-ui-admin-mysql-customer.spec.ts
+[2026-12-29T09:26:31.261Z]    📍 Suite: web\opencart-ui-admin-mysql-customer.spec.ts
+[2026-12-29T09:26:31.261Z]    ─────────────────────────────────────────────────────
+[2026-12-29T09:26:31.835Z]    ⏳ 1) Register a unique customer in the storefront...
+[2026-12-29T09:26:41.795Z]    ✅ 1) Register a unique customer in the storefront (9726ms)
+[2026-12-29T09:26:41.795Z]    ⏳ 2) Verify the customer in the OpenCart admin portal...
+[2026-12-29T09:26:44.339Z]    ❌ 2) Verify the customer in the OpenCart admin portal (2849ms)
+[2026-12-29T09:26:44.917Z]   x  4 [chromium] › tests\web\opencart-ui-admin-mysql-customer.spec.ts:9:1 › Registered customer is consistent across storefront, admin, and MySQL @master @e2e @web @db (13.2s)
+[2026-12-29T09:26:44.917Z]    ─────────────────────────────────────────────────────
+[2026-12-29T09:26:44.917Z]    ❌ RESULT: FAILED | Duration: 13s
+[2026-12-29T09:26:44.917Z]    ⚠️  Error: Error: OpenCart admin login form was not found. Tried: https://tutorialsninja.co...
+[2026-12-29T09:26:44.917Z] 
+[2026-12-29T09:26:44.917Z]    📊 Running Total: ✅ 0 | ❌ 4 | ⏭️ 0
+[2026-12-29T09:26:46.308Z] ◇ injected env (0) from .env // tip: ◈ encrypted .env [www.dotenvx.com]
+[2026-12-29T09:26:46.308Z] ◇ injected env (0) from .env // tip: ◈ encrypted .env [www.dotenvx.com]
+[2026-12-29T09:26:46.308Z] 
+[2026-12-29T09:26:46.308Z] ▶️  STARTING: Registered customer is consistent across storefront, admin, and MySQL @master @e2e @web @db
+[2026-12-29T09:26:46.308Z]    📁 File: C:\Users\kalyan\.jenkins\workspace\playwright_openCart_pipeline\tests\web\opencart-ui-admin-mysql-customer.spec.ts
+[2026-12-29T09:26:46.308Z]    📍 Suite: web\opencart-ui-admin-mysql-customer.spec.ts
+[2026-12-29T09:26:46.308Z]    ─────────────────────────────────────────────────────
+[2026-12-29T09:26:46.885Z]    ⏳ 1) Register a unique customer in the storefront...
+[2026-12-29T09:26:52.151Z]    ✅ 1) Register a unique customer in the storefront (4964ms)
+[2026-12-29T09:26:52.151Z]    ⏳ 2) Verify the customer in the OpenCart admin portal...
+[2026-12-29T09:26:54.710Z]    ❌ 2) Verify the customer in the OpenCart admin portal (3127ms)
+[2026-12-29T09:26:56.620Z]   x  5 [chromium] › tests\web\opencart-ui-admin-mysql-customer.spec.ts:9:1 › Registered customer is consistent across storefront, admin, and MySQL @master @e2e @web @db (retry #1) (9.2s)
+[2026-12-29T09:26:56.620Z]    ─────────────────────────────────────────────────────
+[2026-12-29T09:26:56.620Z]    ❌ RESULT: FAILED | Duration: 9s
+[2026-12-29T09:26:56.620Z]    ⚠️  Error: Error: OpenCart admin login form was not found. Tried: https://tutorialsninja.co...
+[2026-12-29T09:26:56.620Z] 
+[2026-12-29T09:26:56.620Z]    📊 Running Total: ✅ 0 | ❌ 5 | ⏭️ 0
+[2026-12-29T09:26:59.158Z] ◇ injected env (0) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+[2026-12-29T09:26:59.158Z] ◇ injected env (0) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+[2026-12-29T09:26:59.158Z] 
+[2026-12-29T09:26:59.158Z] ▶️  STARTING: Registered customer is consistent across storefront, admin, and MySQL @master @e2e @web @db
+[2026-12-29T09:26:59.158Z]    📁 File: C:\Users\kalyan\.jenkins\workspace\playwright_openCart_pipeline\tests\web\opencart-ui-admin-mysql-customer.spec.ts
+[2026-12-29T09:26:59.158Z]    📍 Suite: web\opencart-ui-admin-mysql-customer.spec.ts
+[2026-12-29T09:26:59.158Z]    ─────────────────────────────────────────────────────
+[2026-12-29T09:26:59.420Z]    ⏳ 1) Register a unique customer in the storefront...
+[2026-12-29T09:27:04.709Z]    ✅ 1) Register a unique customer in the storefront (4933ms)
+[2026-12-29T09:27:04.709Z]    ⏳ 2) Verify the customer in the OpenCart admin portal...
+[2026-12-29T09:27:07.253Z]    ❌ 2) Verify the customer in the OpenCart admin portal (2929ms)
+[2026-12-29T09:27:07.520Z]   x  6 [chromium] › tests\web\opencart-ui-admin-mysql-customer.spec.ts:9:1 › Registered customer is consistent across storefront, admin, and MySQL @master @e2e @web @db (retry #2) (8.4s)
+[2026-12-29T09:27:07.520Z]    ─────────────────────────────────────────────────────
+[2026-12-29T09:27:07.520Z]    ❌ RESULT: FAILED | Duration: 8s
+[2026-12-29T09:27:07.520Z]    ⚠️  Error: Error: OpenCart admin login form was not found. Tried: https://tutorialsninja.co...
+[2026-12-29T09:27:07.520Z] 
+[2026-12-29T09:27:07.520Z]    📊 Running Total: ✅ 0 | ❌ 6 | ⏭️ 0
+[2026-12-29T09:27:07.520Z] 
+[2026-12-29T09:27:07.520Z] 
+[2026-12-29T09:27:07.788Z]   1) [chromium] › tests\db\oc-customer-persistence.spec.ts:9:5 › OpenCart oc_customer Persistence Tests @db › oc_customer row matches the registered customer @master @e2e @db 
+[2026-12-29T09:27:07.788Z] 
+[2026-12-29T09:27:07.788Z]     AggregateError: 
+[2026-12-29T09:27:07.788Z] 
+[2026-12-29T09:27:07.788Z]        at ..\utils\dbClient.ts:7
+[2026-12-29T09:27:07.788Z] 
+[2026-12-29T09:27:07.788Z]        5 |
+[2026-12-29T09:27:07.788Z]        6 | export async function executeQuery(sql: string, params?: any[]) {
+[2026-12-29T09:27:07.788Z]     >  7 |     const connection = await mysql.createConnection({
+[2026-12-29T09:27:07.788Z]          |                                    ^
+[2026-12-29T09:27:07.788Z]        8 |         host: process.env.DB_HOST,
+[2026-12-29T09:27:07.788Z]        9 |         port: process.env.DB_PORT ? Number(process.env.DB_PORT) : undefined,
+[2026-12-29T09:27:07.788Z]       10 |         user: process.env.DB_USER ?? process.env.DB_USERNAME,
+[2026-12-29T09:27:07.788Z]         at executeQuery (C:\Users\kalyan\.jenkins\workspace\playwright_openCart_pipeline\utils\dbClient.ts:7:36)
+[2026-12-29T09:27:07.788Z]         at C:\Users\kalyan\.jenkins\workspace\playwright_openCart_pipeline\tests\db\oc-customer-persistence.spec.ts:19:28
+[2026-12-29T09:27:07.788Z] 
+[2026-12-29T09:27:07.788Z]     Error: connect ECONNREFUSED ::1:3306
+[2026-12-29T09:27:07.788Z]         at Error: connect ECONNREFUSED ::1:3306
+[2026-12-29T09:27:07.788Z] 
+[2026-12-29T09:27:07.788Z]     Error: connect ECONNREFUSED 127.0.0.1:3306
+[2026-12-29T09:27:07.788Z] 
+[2026-12-29T09:27:07.788Z]     Error Context: test-results\db-oc-customer-persistence-afd8d-ered-customer-master-e2e-db-chromium\error-context.md
+[2026-12-29T09:27:07.788Z] 
+[2026-12-29T09:27:07.788Z]     Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+[2026-12-29T09:27:07.788Z] 
+[2026-12-29T09:27:07.788Z]     AggregateError: 
+[2026-12-29T09:27:07.788Z] 
+[2026-12-29T09:27:07.788Z]        at ..\utils\dbClient.ts:7
+[2026-12-29T09:27:07.788Z] 
+[2026-12-29T09:27:07.788Z]        5 |
+[2026-12-29T09:27:07.788Z]        6 | export async function executeQuery(sql: string, params?: any[]) {
+[2026-12-29T09:27:07.788Z]     >  7 |     const connection = await mysql.createConnection({
+[2026-12-29T09:27:07.788Z]          |                                    ^
+[2026-12-29T09:27:07.788Z]        8 |         host: process.env.DB_HOST,
+[2026-12-29T09:27:07.788Z]        9 |         port: process.env.DB_PORT ? Number(process.env.DB_PORT) : undefined,
+[2026-12-29T09:27:07.788Z]       10 |         user: process.env.DB_USER ?? process.env.DB_USERNAME,
+[2026-12-29T09:27:07.788Z]         at executeQuery (C:\Users\kalyan\.jenkins\workspace\playwright_openCart_pipeline\utils\dbClient.ts:7:36)
+[2026-12-29T09:27:07.788Z]         at C:\Users\kalyan\.jenkins\workspace\playwright_openCart_pipeline\tests\db\oc-customer-persistence.spec.ts:19:28
+[2026-12-29T09:27:07.788Z] 
+[2026-12-29T09:27:07.788Z]     Error: connect ECONNREFUSED ::1:3306
+[2026-12-29T09:27:07.788Z]         at Error: connect ECONNREFUSED ::1:3306
+[2026-12-29T09:27:07.788Z] 
+[2026-12-29T09:27:07.788Z]     Error: connect ECONNREFUSED 127.0.0.1:3306
+[2026-12-29T09:27:07.788Z] 
+[2026-12-29T09:27:07.788Z]     Error Context: test-results\db-oc-customer-persistence-afd8d-ered-customer-master-e2e-db-chromium-retry1\error-context.md
+[2026-12-29T09:27:07.788Z] 
+[2026-12-29T09:27:07.788Z]     attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+[2026-12-29T09:27:07.788Z]     test-results\db-oc-customer-persistence-afd8d-ered-customer-master-e2e-db-chromium-retry1\trace.zip
+[2026-12-29T09:27:07.788Z]     Usage:
+[2026-12-29T09:27:07.788Z] 
+[2026-12-29T09:27:07.788Z]         npx playwright show-trace test-results\db-oc-customer-persistence-afd8d-ered-customer-master-e2e-db-chromium-retry1\trace.zip
+[2026-12-29T09:27:07.788Z] 
+[2026-12-29T09:27:07.788Z]     ────────────────────────────────────────────────────────────────────────────────────────────────
+[2026-12-29T09:27:07.788Z] 
+[2026-12-29T09:27:07.788Z]     Retry #2 ───────────────────────────────────────────────────────────────────────────────────────
+[2026-12-29T09:27:07.788Z] 
+[2026-12-29T09:27:07.788Z]     AggregateError: 
+[2026-12-29T09:27:07.788Z] 
+[2026-12-29T09:27:07.788Z]        at ..\utils\dbClient.ts:7
+[2026-12-29T09:27:07.788Z] 
+[2026-12-29T09:27:07.788Z]        5 |
+[2026-12-29T09:27:07.788Z]        6 | export async function executeQuery(sql: string, params?: any[]) {
+[2026-12-29T09:27:07.788Z]     >  7 |     const connection = await mysql.createConnection({
+[2026-12-29T09:27:07.788Z]          |                                    ^
+[2026-12-29T09:27:07.788Z]        8 |         host: process.env.DB_HOST,
+[2026-12-29T09:27:07.788Z]        9 |         port: process.env.DB_PORT ? Number(process.env.DB_PORT) : undefined,
+[2026-12-29T09:27:07.788Z]       10 |         user: process.env.DB_USER ?? process.env.DB_USERNAME,
+[2026-12-29T09:27:07.788Z]         at executeQuery (C:\Users\kalyan\.jenkins\workspace\playwright_openCart_pipeline\utils\dbClient.ts:7:36)
+[2026-12-29T09:27:07.788Z]         at C:\Users\kalyan\.jenkins\workspace\playwright_openCart_pipeline\tests\db\oc-customer-persistence.spec.ts:19:28
+[2026-12-29T09:27:07.788Z] 
+[2026-12-29T09:27:07.788Z]     Error: connect ECONNREFUSED ::1:3306
+[2026-12-29T09:27:07.788Z]         at Error: connect ECONNREFUSED ::1:3306
+[2026-12-29T09:27:07.788Z] 
+[2026-12-29T09:27:07.788Z]     Error: connect ECONNREFUSED 127.0.0.1:3306
+[2026-12-29T09:27:07.788Z] 
+[2026-12-29T09:27:07.788Z]     Error Context: test-results\db-oc-customer-persistence-afd8d-ered-customer-master-e2e-db-chromium-retry2\error-context.md
+[2026-12-29T09:27:07.788Z] 
+[2026-12-29T09:27:07.788Z]   2) [chromium] › tests\web\opencart-ui-admin-mysql-customer.spec.ts:9:1 › Registered customer is consistent across storefront, admin, and MySQL @master @e2e @web @db › 2) Verify the customer in the OpenCart admin portal 
+[2026-12-29T09:27:07.789Z] 
+[2026-12-29T09:27:07.789Z]     Error: OpenCart admin login form was not found. Tried: https://tutorialsninja.com/upload/admin/index.php, https://tutorialsninja.com/opencart/upload/admin/index.php, https://tutorialsninja.com/admin/index.php
+[2026-12-29T09:27:07.789Z] 
+[2026-12-29T09:27:07.789Z]        at ..\pages\AdminCustomerPage.ts:46
+[2026-12-29T09:27:07.789Z] 
+[2026-12-29T09:27:07.789Z]       44 |         }
+[2026-12-29T09:27:07.789Z]       45 |
+[2026-12-29T09:27:07.789Z]     > 46 |         throw new Error(`OpenCart admin login form was not found. Tried: ${uniqueCandidates.join(', ')}`);
+[2026-12-29T09:27:07.789Z]          |               ^
+[2026-12-29T09:27:07.789Z]       47 |     }
+[2026-12-29T09:27:07.789Z]       48 |
+[2026-12-29T09:27:07.789Z]       49 |     async login(username: string, password: string): Promise<void> {
+[2026-12-29T09:27:07.789Z]         at AdminCustomerPage.goto (C:\Users\kalyan\.jenkins\workspace\playwright_openCart_pipeline\pages\AdminCustomerPage.ts:46:15)
+[2026-12-29T09:27:07.789Z]         at C:\Users\kalyan\.jenkins\workspace\playwright_openCart_pipeline\tests\web\opencart-ui-admin-mysql-customer.spec.ts:48:9
+[2026-12-29T09:27:07.789Z]         at C:\Users\kalyan\.jenkins\workspace\playwright_openCart_pipeline\tests\web\opencart-ui-admin-mysql-customer.spec.ts:47:5
+[2026-12-29T09:27:07.789Z] 
+[2026-12-29T09:27:07.789Z]     attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+[2026-12-29T09:27:07.789Z]     test-results\web-opencart-ui-admin-mysq-b0246-and-MySQL-master-e2e-web-db-chromium\test-failed-1.png
+[2026-12-29T09:27:07.789Z]     ────────────────────────────────────────────────────────────────────────────────────────────────
+[2026-12-29T09:27:07.789Z] 
+[2026-12-29T09:27:07.789Z]     attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+[2026-12-29T09:27:07.789Z]     test-results\web-opencart-ui-admin-mysq-b0246-and-MySQL-master-e2e-web-db-chromium\video.webm
+[2026-12-29T09:27:07.789Z]     ────────────────────────────────────────────────────────────────────────────────────────────────
+[2026-12-29T09:27:07.789Z] 
+[2026-12-29T09:27:07.789Z]     Error Context: test-results\web-opencart-ui-admin-mysq-b0246-and-MySQL-master-e2e-web-db-chromium\error-context.md
+[2026-12-29T09:27:07.789Z] 
+[2026-12-29T09:27:07.789Z]     Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+[2026-12-29T09:27:07.789Z] 
+[2026-12-29T09:27:07.789Z]     Error: OpenCart admin login form was not found. Tried: https://tutorialsninja.com/upload/admin/index.php, https://tutorialsninja.com/opencart/upload/admin/index.php, https://tutorialsninja.com/admin/index.php
+[2026-12-29T09:27:07.789Z] 
+[2026-12-29T09:27:07.789Z]        at ..\pages\AdminCustomerPage.ts:46
+[2026-12-29T09:27:07.789Z] 
+[2026-12-29T09:27:07.789Z]       44 |         }
+[2026-12-29T09:27:07.789Z]       45 |
+[2026-12-29T09:27:07.789Z]     > 46 |         throw new Error(`OpenCart admin login form was not found. Tried: ${uniqueCandidates.join(', ')}`);
+[2026-12-29T09:27:07.789Z]          |               ^
+[2026-12-29T09:27:07.789Z]       47 |     }
+[2026-12-29T09:27:07.789Z]       48 |
+[2026-12-29T09:27:07.789Z]       49 |     async login(username: string, password: string): Promise<void> {
+[2026-12-29T09:27:07.789Z]         at AdminCustomerPage.goto (C:\Users\kalyan\.jenkins\workspace\playwright_openCart_pipeline\pages\AdminCustomerPage.ts:46:15)
+[2026-12-29T09:27:07.789Z]         at C:\Users\kalyan\.jenkins\workspace\playwright_openCart_pipeline\tests\web\opencart-ui-admin-mysql-customer.spec.ts:48:9
+[2026-12-29T09:27:07.789Z]         at C:\Users\kalyan\.jenkins\workspace\playwright_openCart_pipeline\tests\web\opencart-ui-admin-mysql-customer.spec.ts:47:5
+[2026-12-29T09:27:07.789Z] 
+[2026-12-29T09:27:07.789Z]     attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+[2026-12-29T09:27:07.789Z]     test-results\web-opencart-ui-admin-mysq-b0246-and-MySQL-master-e2e-web-db-chromium-retry1\test-failed-1.png
+[2026-12-29T09:27:07.789Z]     ────────────────────────────────────────────────────────────────────────────────────────────────
+[2026-12-29T09:27:07.789Z] 
+[2026-12-29T09:27:07.789Z]     attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+[2026-12-29T09:27:07.789Z]     test-results\web-opencart-ui-admin-mysq-b0246-and-MySQL-master-e2e-web-db-chromium-retry1\video.webm
+[2026-12-29T09:27:07.789Z]     ────────────────────────────────────────────────────────────────────────────────────────────────
+[2026-12-29T09:27:07.789Z] 
+[2026-12-29T09:27:07.789Z]     Error Context: test-results\web-opencart-ui-admin-mysq-b0246-and-MySQL-master-e2e-web-db-chromium-retry1\error-context.md
+[2026-12-29T09:27:07.789Z] 
+[2026-12-29T09:27:07.789Z]     attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+[2026-12-29T09:27:07.789Z]     test-results\web-opencart-ui-admin-mysq-b0246-and-MySQL-master-e2e-web-db-chromium-retry1\trace.zip
+[2026-12-29T09:27:07.789Z]     Usage:
+[2026-12-29T09:27:07.789Z] 
+[2026-12-29T09:27:07.789Z]         npx playwright show-trace test-results\web-opencart-ui-admin-mysq-b0246-and-MySQL-master-e2e-web-db-chromium-retry1\trace.zip
+[2026-12-29T09:27:07.789Z] 
+[2026-12-29T09:27:07.789Z]     ────────────────────────────────────────────────────────────────────────────────────────────────
+[2026-12-29T09:27:07.789Z] 
+[2026-12-29T09:27:07.789Z]     Retry #2 ───────────────────────────────────────────────────────────────────────────────────────
+[2026-12-29T09:27:07.789Z] 
+[2026-12-29T09:27:07.789Z]     Error: OpenCart admin login form was not found. Tried: https://tutorialsninja.com/upload/admin/index.php, https://tutorialsninja.com/opencart/upload/admin/index.php, https://tutorialsninja.com/admin/index.php
+[2026-12-29T09:27:07.789Z] 
+[2026-12-29T09:27:07.789Z]        at ..\pages\AdminCustomerPage.ts:46
+[2026-12-29T09:27:07.789Z] 
+[2026-12-29T09:27:07.789Z]       44 |         }
+[2026-12-29T09:27:07.789Z]       45 |
+[2026-12-29T09:27:07.789Z]     > 46 |         throw new Error(`OpenCart admin login form was not found. Tried: ${uniqueCandidates.join(', ')}`);
+[2026-12-29T09:27:07.789Z]          |               ^
+[2026-12-29T09:27:07.789Z]       47 |     }
+[2026-12-29T09:27:07.789Z]       48 |
+[2026-12-29T09:27:07.789Z]       49 |     async login(username: string, password: string): Promise<void> {
+[2026-12-29T09:27:07.789Z]         at AdminCustomerPage.goto (C:\Users\kalyan\.jenkins\workspace\playwright_openCart_pipeline\pages\AdminCustomerPage.ts:46:15)
+[2026-12-29T09:27:07.789Z]         at C:\Users\kalyan\.jenkins\workspace\playwright_openCart_pipeline\tests\web\opencart-ui-admin-mysql-customer.spec.ts:48:9
+[2026-12-29T09:27:07.789Z]         at C:\Users\kalyan\.jenkins\workspace\playwright_openCart_pipeline\tests\web\opencart-ui-admin-mysql-customer.spec.ts:47:5
+[2026-12-29T09:27:07.789Z] 
+[2026-12-29T09:27:07.789Z]     attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+[2026-12-29T09:27:07.789Z]     test-results\web-opencart-ui-admin-mysq-b0246-and-MySQL-master-e2e-web-db-chromium-retry2\test-failed-1.png
+[2026-12-29T09:27:07.789Z]     ────────────────────────────────────────────────────────────────────────────────────────────────
+[2026-12-29T09:27:07.789Z] 
+[2026-12-29T09:27:07.789Z]     attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+[2026-12-29T09:27:07.789Z]     test-results\web-opencart-ui-admin-mysq-b0246-and-MySQL-master-e2e-web-db-chromium-retry2\video.webm
+[2026-12-29T09:27:07.789Z]     ────────────────────────────────────────────────────────────────────────────────────────────────
+[2026-12-29T09:27:07.789Z] 
+[2026-12-29T09:27:07.789Z]     Error Context: test-results\web-opencart-ui-admin-mysq-b0246-and-MySQL-master-e2e-web-db-chromium-retry2\error-context.md
+[2026-12-29T09:27:07.789Z] 
+[2026-12-29T09:27:07.789Z]   2 failed
+[2026-12-29T09:27:07.789Z]     [chromium] › tests\db\oc-customer-persistence.spec.ts:9:5 › OpenCart oc_customer Persistence Tests @db › oc_customer row matches the registered customer @master @e2e @db 
+[2026-12-29T09:27:07.789Z]     [chromium] › tests\web\opencart-ui-admin-mysql-customer.spec.ts:9:1 › Registered customer is consistent across storefront, admin, and MySQL @master @e2e @web @db 
+[2026-12-29T09:27:07.789Z] 
+[2026-12-29T09:27:07.789Z] ╔════════════════════════════════════════════════════════════════╗
+[2026-12-29T09:27:07.789Z] ║                    📊 FINAL TEST SUMMARY                        ║
+[2026-12-29T09:27:07.789Z] ╠════════════════════════════════════════════════════════════════╣
+[2026-12-29T09:27:07.789Z] ║  ✅ Passed:  0                                                ║
+[2026-12-29T09:27:07.789Z] ║  ❌ Failed:  6                                                ║
+[2026-12-29T09:27:07.789Z] ║  ⏭️  Skipped: 0                                                ║
+[2026-12-29T09:27:07.789Z] ║  📊 Total:   6                                                ║
+[2026-12-29T09:27:07.789Z] ╠════════════════════════════════════════════════════════════════╣
+[2026-12-29T09:27:07.789Z] ║  ⏱️  Duration: 42s                                            ║
+[2026-12-29T09:27:07.789Z] ║  📈 Pass Rate: 0.0%                                           ║
+[2026-12-29T09:27:08.062Z] ╚════════════════════════════════════════════════════════════════╝
+[2026-12-29T09:27:08.062Z] 
+[2026-12-29T09:27:08.062Z] 📊 Generating Custom Playwright HTML Report...
+[2026-12-29T09:27:08.062Z] ✅ Report generated: custom-report/report_20261229_145625.html
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Declarative: Post Actions)
+[Pipeline] script
+[Pipeline] {
+[Pipeline] emailext
+[2026-12-29T09:27:08.805Z] Sending email to: kalyanindu024@gmail.com
+[Pipeline] echo
+[2026-12-29T09:27:09.673Z] Email notification sent with Email Extension.
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] archiveArtifacts
+[2026-12-29T09:27:09.781Z] Archiving artifacts
+[Pipeline] junit
+[2026-12-29T09:27:10.989Z] Recording test results
+[2026-12-29T09:27:10.991Z] No test report files were found. Configuration error?
+[2026-12-29T09:27:11.003Z] [Checks API] No suitable checks publisher found.
+[Pipeline] allure
+[2026-12-29T09:27:11.087Z] [Allure] No installation selected, using the only available: Allure reports
+[2026-12-29T09:27:11.092Z] [Allure] Using cached Allure 3.33.0 with Node.js 26.15.1 at C:\Users\kalyan\.jenkins\tools\org.allurereport.jenkins.tools.AllureCommandlineInstallation\Allure_reports\releases\allure-3.33.0-node-26.15.1-runtime-1
+[2026-12-29T09:27:11.124Z] Using Allure CLI 3.33.0 from installation 'Allure reports'
+[2026-12-29T09:27:11.125Z] Cleaning existing Allure report directory: C:\Users\kalyan\.jenkins\workspace\playwright_openCart_pipeline\allure-report
+[2026-12-29T09:27:11.475Z] Using Allure CLI: C:\Users\kalyan\.jenkins\tools\org.allurereport.jenkins.tools.AllureCommandlineInstallation\Allure_reports\releases\allure-3.33.0-node-26.15.1-runtime-1\node-v26.15.1-win-x64\node.exe C:\Users\kalyan\.jenkins\tools\org.allurereport.jenkins.tools.AllureCommandlineInstallation\Allure_reports\releases\allure-3.33.0-node-26.15.1-runtime-1\allure\node_modules\allure\cli.js
+[2026-12-29T09:27:11.476Z] [playwright_openCart_pipeline] $ C:\Users\kalyan\.jenkins\tools\org.allurereport.jenkins.tools.AllureCommandlineInstallation\Allure_reports\releases\allure-3.33.0-node-26.15.1-runtime-1\node-v26.15.1-win-x64\node.exe C:\Users\kalyan\.jenkins\tools\org.allurereport.jenkins.tools.AllureCommandlineInstallation\Allure_reports\releases\allure-3.33.0-node-26.15.1-runtime-1\allure\node_modules\allure\cli.js generate C:\Users\kalyan\.jenkins\workspace\playwright_openCart_pipeline\allure-results -o C:\Users\kalyan\.jenkins\workspace\playwright_openCart_pipeline\allure-report
+[2026-12-29T09:27:17.086Z] Allure report was successfully generated.
+[2026-12-29T09:27:19.430Z] Archiving Allure report via ArtifactManager…
+[2026-12-29T09:27:19.444Z] Allure artifact archived via ArtifactManager.
+[Pipeline] publishHTML
+[2026-12-29T09:27:19.485Z] [htmlpublisher] Archiving HTML reports...
+[2026-12-29T09:27:19.490Z] [htmlpublisher] Archiving at BUILD level C:\Users\kalyan\.jenkins\workspace\playwright_openCart_pipeline\reports to Playwright_20HTML_20Report
+[2026-12-29T09:27:19.490Z] [htmlpublisher] Copying recursive using current thread
+[Pipeline] publishHTML
+[2026-12-29T09:27:19.663Z] [htmlpublisher] Archiving HTML reports...
+[2026-12-29T09:27:19.671Z] [htmlpublisher] Archiving at BUILD level C:\Users\kalyan\.jenkins\workspace\playwright_openCart_pipeline\custom-report to Custom_20Test_20Report
+[2026-12-29T09:27:19.671Z] [htmlpublisher] Copying recursive using current thread
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // timestamps
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+ERROR: script returned exit code 1
+Finished: FAILURE
