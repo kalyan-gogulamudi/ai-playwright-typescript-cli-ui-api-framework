@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import dotenv from 'dotenv';
 import { Routes } from '../../api/endpoints/routes';
 
-dotenv.config({ override: true });
+dotenv.config();
 
 test.describe('Authentication API Tests', () => {
     const BASE_URL = process.env.API_BASE_URL || Routes.BASE_URL;
