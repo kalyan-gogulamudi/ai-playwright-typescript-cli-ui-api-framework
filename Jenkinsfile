@@ -40,8 +40,8 @@ pipeline {
   environment {
     NODE_ENV = 'test'
     CI = '1'
-    EMAIL_RECIPIENT = 'kalyanindu024@gmail.com'
-    EMAIL_SENDER = 'kalyan024@gmail.com'
+    EMAIL_RECIPIENT = 'EMAIL_RECIPIENT' // Recipient's email address (replace with your email)
+    EMAIL_SENDER = 'EMAIL_SENDER' // Sender's email address (replace with your email)
   }
   stages {
     stage('🔄 Checkout') {
